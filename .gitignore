@@ -5,6 +5,7 @@
 # Allow the site core
 !index.html
 !.gitignore
+!CNAME
 
 # Allow the screenshot assets folder
 !screenshots/
