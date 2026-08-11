@@ -1,0 +1,24 @@
+# === Deploy whitelist: only the static site ships, nothing else ===
+# Ignore everything by default
+*
+
+# Allow the site core
+!index.html
+!.gitignore
+
+# Allow the screenshot assets folder
+!screenshots/
+!screenshots/**
+
+# Never ship local tooling / caches / private artifacts
+.workbuddy/
+gen3d/
+photo-3d/
+*.glb
+原版登记照.jpg
+职业照.png
+卡通版.png
+Xbot.glb
+pick-3d.html
+3d-viewer.html
+personal-site-plan.md

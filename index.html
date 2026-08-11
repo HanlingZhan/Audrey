@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="zh" class="lang-zh" style="scroll-behavior:smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Audrey Zhan — CS PhD Candidate</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;700;900&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#0C0C0C',
+            bluex: '#3D6FF2',
+            mist: '#D7E2EA',
+          },
+          fontFamily: {
+            sans: ['Kanit', 'Noto Sans SC', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html, body { background: #0C0C0C; margin: 0; padding: 0; box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
+    #root { overflow-x: clip; }
+    .hero-heading {
+      background: linear-gradient(180deg, #646973 0%, #BBCCD7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-headline-bg .hero-heading { background: none; -webkit-text-fill-color: rgba(230,235,240,.38); text-shadow: 0 0 70px rgba(255,255,255,.12); }
+    /* language toggle */
+    html.lang-zh .lang-en { display: none; }
+    html.lang-en .lang-zh { display: none; }
+    /* fade in */
+    .fade { opacity: 1; }
+    /* About: left-aligned big headline with highlight blocks */
+    /* sticky top nav (glass on scroll) */
+    .site-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; transition: background .35s ease, backdrop-filter .35s ease, box-shadow .35s ease; }
+    .site-nav.scrolled { background: rgba(8,9,16,.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 1px 0 rgba(61,111,242,.18); }
+    .site-nav a.active { color: #9db8ff; }
+    section[id] { scroll-margin-top: 96px; }
+    .about-headline { color: #EAF1FF; font-weight: 900; line-height: 1.05; letter-spacing: -0.03em; }
+    .about-headline .hi-pink,
+    .about-headline .hi-blue,
+    .about-headline .hi-purple,
+    .about-headline .hi-orange,
+    .about-headline .hi-amber { display: inline-block; padding: 0.02em 0.18em 0.08em; border-radius: 8px; font-weight: 900; line-height: 1.02; }
+    .hi-pink { background: #FF4D9E; color: #0C0C0C; }
+    .hi-blue { background: #3D6FF2; color: #fff; }
+    .hi-purple { background: #B600A8; color: #fff; }
+    .hi-orange { background: #FF8C42; color: #0C0C0C; }
+    .hi-amber { background: #FFD166; color: #0C0C0C; }
+    /* corner decorations */
+    .corner { position: absolute; font-size: clamp(40px, 7vw, 96px); filter: drop-shadow(0 6px 18px rgba(61,111,242,.35)); }
+    /* sticky stacking */
+    .stack-card { position: sticky; top: 24px; background: rgba(255,255,255,.04); border: 1px solid rgba(61,111,242,.28); border-radius: 40px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 30px 80px rgba(0,0,0,.5), 0 0 60px rgba(61,111,242,.06); transition: border-color .4s ease, box-shadow .4s ease; }
+    .stack-card:hover { border-color: rgba(61,111,242,.5); box-shadow: 0 40px 90px rgba(0,0,0,.55), 0 0 90px rgba(61,111,242,.14); }
+    /* wave */
+    @keyframes wave { 0%,100% { transform: rotate(0) } 25% { transform: rotate(18deg) } 75% { transform: rotate(-8deg) } }
+    .waving { display: inline-block; animation: wave 1.6s ease-in-out infinite; transform-origin: 70% 80%; }
+    /* magnetic */
+    .magnetic { transition: transform .25s ease-out; will-change: transform; }
+    /* hero 3D stage */
+    .hero-stage { perspective: 1600px; }
+    .figure3d { transform-style: preserve-3d; transform-origin: bottom center; transition: transform .3s ease-out; will-change: transform; }
+    .figure3d img { filter: drop-shadow(0 30px 52px rgba(0,0,0,.6)); animation: floaty 6s ease-in-out infinite; }
+    @keyframes floaty { 0%,100%{ transform: translateY(0) } 50%{ transform: translateY(-14px) } }
+    /* depth layers behind the figures */
+    .hero-headline-bg { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 100vw; z-index: -3; pointer-events: none; opacity: 1; }
+    .hero-grid { position: absolute; inset: 0; z-index: -4; opacity: .16; background-image: radial-gradient(rgba(130,160,235,.55) 1.3px, transparent 1.3px); background-size: 46px 46px; transform: perspective(1000px) rotateX(62deg) translateY(-8vh) scale(1.5); transform-origin: center top; animation: gridPan 26s linear infinite; }
+    @keyframes gridPan { 0%{ background-position: 0 0 } 100%{ background-position: 46px 46px } }
+    .hero-floor { position: absolute; bottom: -2%; left: 50%; transform: translateX(-50%); width: 92vw; height: 28vh; background: radial-gradient(ellipse at center, rgba(130,160,235,.24), transparent 62%); filter: blur(40px); z-index: -5; pointer-events: none; }
+    .hero-vignette { position: absolute; inset: 0; pointer-events: none; z-index: -1; background: radial-gradient(circle at center, transparent 38%, rgba(12,12,12,.5) 86%, #0C0C0C 100%); }
+    .hero-particle { position: absolute; border-radius: 50%; background: rgba(200,220,255,.5); box-shadow: 0 0 10px rgba(140,170,255,.5); pointer-events: none; z-index: 1; }
+    .hero-figure-wrap { position: relative; z-index: 2; transform-style: preserve-3d; display: flex; align-items: flex-end; justify-content: center; }
+    .left-fig { z-index: 2; }
+    .right-fig { z-index: 3; }
+    .fig-shadow { position: absolute; bottom: -2%; left: 50%; transform: translateX(-50%) scaleY(.24); width: 52%; height: 16%; background: radial-gradient(ellipse at center, rgba(0,0,0,.6), transparent 70%); filter: blur(16px); z-index: -1; pointer-events: none; }
+    /* scroll-reveal text */
+    .reveal-char { transition: opacity .3s linear; }
+    /* device mock */
+    .device { border-radius: 22px; background: #0b0b0b; padding: 10px; border: 1px solid rgba(61,111,242,.25); box-shadow: 0 30px 60px rgba(0,0,0,.5), 0 0 30px rgba(61,111,242,.08); overflow: hidden; }
+    .device-bar { height: 8px; width: 40%; margin: 0 auto 8px; background: #222; border-radius: 99px; }
+    .device-scroll { height: 240px; overflow: hidden; position: relative; }
+    .device-scroll > div { animation: scrollY 14s linear infinite; }
+    .device-scroll:hover > div { animation-play-state: paused; }
+    @keyframes scrollY { from { transform: translateY(0) } to { transform: translateY(-50%) } }
+    .device-scroll img { width: 100%; display: block; border-radius: 8px; border: 1px solid rgba(61,111,242,.12); }
+    ::-webkit-scrollbar { width: 0; }
+    /* ===== Showcase: project demos & videos ===== */
+    .featured-stage { perspective: 1600px; }
+    .float-win { transform-style: preserve-3d; transition: transform .35s ease-out; will-change: transform;
+      box-shadow: 0 50px 130px rgba(0,0,0,.65), 0 0 70px rgba(61,111,242,.28); }
+    .browser-win { background: rgba(255,255,255,.05); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(61,111,242,.45); border-radius: 22px; overflow: hidden; }
+    .browser-bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; background: rgba(255,255,255,.05);
+      border-bottom: 1px solid rgba(255,255,255,.08); }
+    .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+    .dot.red { background: #ff5f57; } .dot.yellow { background: #febc2e; } .dot.green { background: #28c840; }
+    .url-pill { flex: 1; margin: 0 10px; font-size: 12px; color: #9fb0c0; background: rgba(0,0,0,.4);
+      border-radius: 99px; padding: 5px 14px; text-align: center; font-family: ui-monospace, Menlo, monospace; }
+    .acmtag { font-size: 10px; letter-spacing: .15em; color: #0C0C0C; background: #3D6FF2; border-radius: 99px;
+      padding: 4px 10px; font-weight: 700; text-transform: uppercase; white-space: nowrap; }
+    .browser-body video { display: block; width: 100%; height: auto; background: #000; }
+    .browser-caption { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 20px; flex-wrap: wrap; }
+    .browser-caption h3 { font-size: clamp(1.2rem, 3vw, 2rem); font-weight: 700; color: #fff; margin: 0; }
+    .browser-caption p { color: #9fb0c0; font-size: clamp(.8rem, 1.4vw, 1rem); margin: 4px 0 0; max-width: 46ch; }
+    .btn-view { background: linear-gradient(123deg, #3D6FF2, #7621B0); color: #fff; padding: 10px 18px; border-radius: 99px;
+      font-size: 12px; text-transform: uppercase; letter-spacing: .12em; white-space: nowrap; text-decoration: none; }
+    .hud-chip { position: absolute; background: rgba(61,111,242,.10); border: 1px solid rgba(61,111,242,.5);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: #cfe0ff; border-radius: 99px;
+      padding: 8px 16px; font-size: clamp(.75rem, 1.3vw, 1rem); font-weight: 500; box-shadow: 0 0 24px rgba(61,111,242,.25);
+      animation: floatChip 7s ease-in-out infinite; z-index: 5; }
+    @keyframes floatChip { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+    @media (max-width: 640px) { .hud-chip { display: none; } }
+    .featured-glow { position: absolute; top: 50%; left: 50%; width: 70%; height: 70%; transform: translate(-50%,-50%);
+      background: radial-gradient(circle, rgba(61,111,242,.22), transparent 70%); filter: blur(80px); pointer-events: none; }
+    .proj-glow { position: absolute; top: 20%; left: 50%; width: 62%; height: 55%; transform: translate(-50%,-50%);
+      background: radial-gradient(circle, rgba(61,111,242,.16), transparent 70%); filter: blur(90px); pointer-events: none; z-index: 0; }
+    /* ===== Vibe-coded Creations: LingJi promo video ===== */
+    /* ===== Showcase: focus reel (hover to enlarge) ===== */
+    .demo-reel { display: flex; gap: 16px; max-width: 1320px; margin: 56px auto 0; min-height: clamp(300px, 44vw, 480px);
+      padding: 28px 0; box-sizing: content-box; perspective: 1600px; }
+    .demo-panel { position: relative; flex: 1 1 0; min-width: 0; border-radius: 22px; overflow: hidden; cursor: pointer;
+      border: 1px solid rgba(255,255,255,.16); background: #000;
+      transform: translateZ(-14px) scale(.985) rotateY(0deg); opacity: 1; transform-style: preserve-3d;
+      transition: transform .55s cubic-bezier(.22,1,.36,1), opacity .4s ease, box-shadow .45s ease, border-color .4s ease;
+      box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+    .demo-panel:nth-child(even) { transform: translateZ(-14px) scale(.985) rotateY(0deg); }
+    .demo-panel:hover { transform: translateZ(55px) scale(1.05) rotateY(0); opacity: 1; z-index: 5;
+      border-color: rgba(61,111,242,.6); box-shadow: 0 40px 110px rgba(61,111,242,.35); }
+    .demo-media, .demo-cover { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .demo-media iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .demo-cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
+    .demo-panel:hover .demo-cover img { transform: scale(1.06); }
+    .demo-panel--cover .demo-cover { cursor: pointer; }
+    .demo-cover--contain img { object-fit: contain; background: #0b0b0b; padding: 6px; }
+    .demo-cover--paper { background: #f3f4f7; }
+    .demo-cover--paper img { object-position: top center; padding-bottom: 66px; }
+    .demo-play { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 68px; height: 68px;
+      border-radius: 50%; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      background: rgba(12,12,12,.55); backdrop-filter: blur(6px); color: #fff; box-shadow: 0 0 0 1px rgba(255,255,255,.5), 0 8px 30px rgba(0,0,0,.5);
+      transition: transform .3s ease, background .3s ease; z-index: 4; }
+    .demo-play:hover { transform: translate(-50%,-50%) scale(1.12); background: rgba(182,0,168,.85); }
+    .demo-play svg { width: 26px; height: 26px; margin-left: 4px; }
+    .demo-cover--placeholder { display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg,#15161f,#0e0f18); }
+    .demo-ph-text { color: rgba(215,226,234,.5); font-size: .95rem; letter-spacing: .04em; text-align: center; padding: 0 12px; }
+    .demo-meta { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; padding: 30px 20px 16px;
+      background: linear-gradient(to top, rgba(8,9,16,.88), rgba(8,9,16,.2) 70%, transparent); pointer-events: none; }
+    .demo-cap { color: #EAF1FF; font-size: clamp(.85rem,1.6vw,1.05rem); font-weight: 600; letter-spacing: .02em; }
+    .demo-tag { display: inline-block; margin-bottom: 6px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #9db8ff; font-weight: 700; }
+    @media (max-width: 720px) { .demo-reel { flex-direction: column; height: auto; gap: 18px; perspective: none; }
+      .demo-panel { height: clamp(220px, 60vw, 300px); transform: none; opacity: 1; } .demo-panel:nth-child(even) { transform: none; } .demo-panel:hover { transform: none; } }
+    /* ===== Publications: left image + right info ===== */
+    .pub-list { max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 1.25rem; }
+    .pub-card { display: flex; gap: 1.25rem; align-items: stretch; border: 1px solid rgba(255,255,255,.10); border-radius: 22px;
+      overflow: hidden; background: rgba(255,255,255,.03); transition: border-color .3s ease, background .3s ease, transform .3s ease; }
+    .pub-card:hover { border-color: rgba(61,111,242,.45); background: rgba(255,255,255,.05); transform: translateY(-3px); }
+    .pub-thumb { flex: 0 0 clamp(130px, 26vw, 260px); min-height: 170px; position: relative; overflow: hidden; background: #f3f4f7; }
+    .pub-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; padding: 8px; }
+    .pub-body { flex: 1 1 auto; padding: 1.25rem 1.25rem 1.25rem 0; display: flex; flex-direction: column; justify-content: center; }
+    .pub-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: .14em;
+      text-transform: uppercase; color: #9db8ff; margin-bottom: .6rem; }
+    .pub-badge::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #3D6FF2; box-shadow: 0 0 8px #3D6FF2; }
+    .pub-title { font-size: clamp(1.05rem, 2.2vw, 1.45rem); font-weight: 700; line-height: 1.35; color: #EAF1FF; }
+    .pub-title:hover { color: #6f93ff; }
+    .pub-authors { margin-top: .5rem; font-size: .9rem; color: rgba(215,226,234,.68); line-height: 1.5; }
+    .pub-venue { margin-top: .35rem; font-size: .82rem; color: rgba(215,226,234,.5); line-height: 1.5; }
+    .pub-actions { margin-top: .9rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+    .pub-actions a { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 6px 14px; border-radius: 99px;
+      border: 1px solid rgba(111,147,255,.45); color: #9db8ff; transition: all .2s ease; text-decoration: none; }
+    .pub-actions a:hover { background: rgba(111,147,255,.12); color: #EAF1FF; border-color: rgba(111,147,255,.8); }
+    @media (max-width: 640px) { .pub-card { flex-direction: column; gap: 0; }
+      .pub-thumb { flex: 0 0 auto; height: 180px; min-height: auto; }
+      .pub-body { padding: 1rem; } }
+
+    /* ===== Vibe-coded Creations grid ===== */
+    .vc-eyebrow { color: #6f93ff; font-size: 12px; letter-spacing: .32em; text-transform: uppercase; font-weight: 700; text-align: center; }
+    .vc-title-main { text-align: center; color: #EAF1FF; font-weight: 900; line-height: 1.05; letter-spacing: -.02em;
+      font-size: clamp(2.2rem, 8vw, 5rem); margin: 14px 0 0; }
+    .vc-sub { text-align: center; max-width: 620px; margin: 18px auto 0; color: rgba(215,226,234,.66);
+      font-size: clamp(.92rem, 1.7vw, 1.12rem); line-height: 1.7; }
+    .vc-grid { display: grid; grid-template-columns: 1fr; gap: 20px; max-width: 1080px; margin: 56px auto 0; position: relative; z-index: 10; }
+    @media (min-width: 720px) { .vc-grid { grid-template-columns: 1fr 1fr; gap: 24px; } }
+    .vc-card { display: flex; flex-direction: column; background: rgba(255,255,255,.045); border: 1px solid rgba(61,111,242,.26);
+      border-radius: 28px; overflow: hidden; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 24px 60px rgba(0,0,0,.45); perspective: 1600px; transform-style: preserve-3d;
+      transition: transform .55s cubic-bezier(.22,1,.36,1), border-color .4s ease, box-shadow .45s ease; }
+    .vc-card:hover { transform: translateZ(45px) translateY(-10px) scale(1.03); border-color: rgba(61,111,242,.6);
+      z-index: 5; box-shadow: 0 40px 110px rgba(61,111,242,.35); }
+    .vc-thumb { width: 100%; height: clamp(190px, 26vw, 250px); object-fit: cover; display: block; background: #0b0b0b;
+      border-bottom: 1px solid rgba(61,111,242,.18); transition: transform .6s ease; }
+    .vc-card:hover .vc-thumb { transform: scale(1.06); }
+    .vc-body { padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .vc-cat { align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+      color: #0C0C0C; padding: 4px 12px; border-radius: 999px; }
+    .vc-name { color: #EAF1FF; font-weight: 700; font-size: clamp(1.15rem, 2.4vw, 1.5rem); line-height: 1.2; }
+    .vc-desc { color: rgba(215,226,234,.72); font-size: clamp(.9rem, 1.6vw, 1rem); line-height: 1.7; }
+    .vc-link { margin-top: auto; padding-top: 6px; color: #6f93ff; font-size: 12px; font-weight: 600; letter-spacing: .06em;
+      text-transform: uppercase; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .vc-link:hover { color: #EAF1FF; }
+    /* ===== Contact buttons ===== */
+    .contact-btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; border-radius: 99px; font-weight: 600;
+      letter-spacing: .03em; text-decoration: none; color: #fff; font-size: clamp(.95rem, 1.6vw, 1.12rem); cursor: pointer;
+      background: linear-gradient(123deg,#18011F 7%,#B600A8 37%,#3D6FF2 72%,#BE4C00 100%);
+      box-shadow: 0 4px 4px rgba(181,1,167,.25), 4px 4px 12px #3D6FF2 inset; outline: 2px solid #fff; outline-offset: -3px;
+      transition: transform .25s ease, box-shadow .25s ease; }
+    .contact-btn:hover { transform: translateY(-3px); }
+    .contact-btn.wx { background: linear-gradient(123deg,#058a46,#07C160 60%,#0bb86a); box-shadow: 0 6px 18px rgba(7,193,96,.32); outline: none; }
+    .copy-hint { font-size: 11px; font-weight: 500; opacity: .85; border-left: 1px solid rgba(255,255,255,.45); padding-left: 10px; margin-left: 2px; }
+    .contact-sub { color: rgba(12,12,12,.7); font-size: clamp(.92rem,1.6vw,1.08rem); line-height: 1.7; max-width: 540px; margin: 18px auto 0; }
+
+    /* ===== Footer: dark, cohesive with the rest of the site (no harsh white block) ===== */
+    .site-footer { position: relative; background: linear-gradient(180deg, #0C0C0C 0%, #0E0F18 100%); }
+    .site-footer::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, #3D6FF2 30%, #B600A8 70%, transparent); opacity: .85; }
+    .footer-glow { position: absolute; top: -40px; left: 50%; transform: translateX(-50%); width: 70%; height: 170px;
+      background: radial-gradient(ellipse at center, rgba(61,111,242,.16), transparent 70%); filter: blur(60px); pointer-events: none; }
+    .footer-praise { position: relative; font-weight: 900; line-height: 1.12; letter-spacing: -0.02em; color: #EAF1FF; max-width: 980px; margin: 0 auto;
+      font-size: clamp(1.7rem, 5.2vw, 3.6rem); }
+    .footer-praise .hl { background: linear-gradient(120deg,#FF4D9E,#B600A8); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+    .footer-sub { color: rgba(215,226,234,.66); font-size: clamp(.92rem,1.6vw,1.08rem); line-height: 1.7; max-width: 540px; margin: 22px auto 0; }
+    .reveal-btn { margin-top: 34px; display: inline-flex; align-items: center; gap: 10px; padding: 15px 34px; border-radius: 99px;
+      font-weight: 700; letter-spacing: .02em; cursor: pointer; color: #fff; font-size: clamp(.95rem,1.6vw,1.12rem); border: none;
+      background: linear-gradient(123deg,#18011F 7%,#B600A8 37%,#3D6FF2 72%,#BE4C00 100%);
+      box-shadow: 0 4px 4px rgba(181,1,167,.25), 4px 4px 12px #3D6FF2 inset; outline: 2px solid #fff; outline-offset: -3px;
+      transition: transform .25s ease, box-shadow .25s ease; }
+    .reveal-btn:hover { transform: translateY(-3px); }
+    .reveal-btn .arrow { transition: transform .35s ease; display: inline-block; }
+    .reveal-btn:hover:not(.open) .arrow { transform: translateX(4px); }
+    .reveal-btn.open .arrow { transform: rotate(90deg); }
+    .contact-reveal { max-height: 0; opacity: 0; overflow: hidden; transition: max-height .5s ease, opacity .4s ease, margin-top .5s ease;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; }
+    .contact-reveal.open { max-height: 220px; opacity: 1; margin-top: 30px; }
+    .footer-base { margin-top: 56px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.10);
+      color: rgba(215,226,234,.40); font-size: .82rem; letter-spacing: .04em; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; justify-content: center; }
+    .footer-base .dot { opacity: .5; }
+    .footer-base b { color: rgba(215,226,234,.72); font-weight: 700; }
+.hero-matrix { position: absolute; inset: 0; z-index: -4; opacity: .12;
+      background-image: radial-gradient(rgba(215,226,234,.8) 1.2px, transparent 1.2px);
+      background-size: 32px 32px;
+      transform: perspective(900px) rotateX(58deg) translateY(-10vh) scale(1.6);
+      transform-origin: center top; animation: matrixPan 30s linear infinite; }
+    @keyframes matrixPan { 0% { background-position: 0 0 } 100% { background-position: 32px 32px } }
+    .hero-floor { position: absolute; bottom: -3%; left: 50%; transform: translateX(-50%);
+      width: 90vw; height: 30vh; background: radial-gradient(ellipse at center, rgba(61,111,242,.30), transparent 62%);
+      filter: blur(46px); z-index: -5; pointer-events: none; }
+    .hero-vignette { position: absolute; inset: 0; pointer-events: none; z-index: -1;
+      background: radial-gradient(circle at center, transparent 42%, rgba(12,12,12,.45) 88%, #0C0C0C 100%); }
+    .hero-keyboard-bg { position: absolute; left: 50%; top: 54%; transform: translate(-50%,-50%); width: min(78vw, 980px); height: min(42vh, 420px); z-index: 0; pointer-events: none; opacity: .55;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='24' height='24' rx='5' fill='rgba(200,220,255,0.18)'/%3E%3Crect x='36' y='4' width='24' height='24' rx='5' fill='rgba(200,220,255,0.10)'/%3E%3Crect x='4' y='36' width='24' height='24' rx='5' fill='rgba(200,220,255,0.12)'/%3E%3Crect x='36' y='36' width='24' height='24' rx='5' fill='rgba(200,220,255,0.20)'/%3E%3C/svg%3E");
+      background-size: 64px 64px; filter: blur(.6px) drop-shadow(0 0 18px rgba(140,170,255,.35)); -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%); mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%); animation: keybGlow 4s ease-in-out infinite alternate; }
+    @keyframes keybGlow { 0% { opacity: .42; filter: blur(.6px) drop-shadow(0 0 14px rgba(140,170,255,.28)); } 100% { opacity: .62; filter: blur(.6px) drop-shadow(0 0 28px rgba(140,170,255,.48)); } }
+    .hero-particle { position: absolute; border-radius: 50%; background: rgba(200,220,255,.5);
+      box-shadow: 0 0 10px rgba(140,170,255,.5); pointer-events: none; z-index: 1; }
+
+    .magnet { transition: transform .3s ease-out; will-change: transform; }
+
+    /* 主形象（透明底抠图，直接悬浮） */
+    .portrait-wrap { position: relative; z-index: 10; pointer-events: none; }
+    .portrait-wrap img { filter: drop-shadow(0 34px 60px rgba(0,0,0,.6)); }
+    .portrait-glow { position: absolute; bottom: -5%; left: 50%; transform: translateX(-50%);
+      width: 74%; height: 13%; background: radial-gradient(ellipse at center, rgba(61,111,242,.55), transparent 70%);
+      filter: blur(28px); pointer-events: none; }
+
+    /* ===== 钢琴键盘（宽幅底色，人物站在其上） ===== */
+    .piano-strip { position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; pointer-events: none; }
+    .piano-strip::before { content: ""; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(12,12,12,.85), rgba(12,12,12,.35) 55%, transparent); z-index: 2; }
+    .piano { display: flex; width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 4px;
+      position: relative; }
+    .piano .wk { flex: 1; height: 118px; position: relative;
+      background: linear-gradient(180deg, rgba(232,240,247,.45), rgba(215,226,234,.20));
+      border: 1px solid rgba(0,0,0,.6); border-top: none; border-bottom: none;
+      box-shadow: inset 0 -8px 14px rgba(0,0,0,.28); }
+    .piano .wk:first-child { border-left: none; }
+    .piano .wk:last-child { border-right: none; }
+    .piano .bk { position: absolute; top: 0; right: -34%; width: 68%; height: 68px; z-index: 3;
+      background: linear-gradient(180deg, #04060a, #151a22);
+      border-radius: 0 0 3px 3px; border: 1px solid rgba(255,255,255,.14);
+      box-shadow: 0 5px 10px rgba(0,0,0,.55); }
+    @keyframes noteFloat { 0%,100% { transform: translateY(0) rotate(-6deg) } 50% { transform: translateY(-18px) rotate(8deg) } }
+    .note { position: absolute; color: rgba(170,210,255,.95); filter: drop-shadow(0 0 12px rgba(100,170,255,.7));
+      animation: noteFloat 5.5s ease-in-out infinite; user-select: none; pointer-events: none; z-index: 6; }
+
+    /* ===== 两侧：艺术字 + 小头像（平时可见，悬浮增强） ===== */
+    .side-tag { position: absolute; z-index: 20; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .side-art { font-weight: 900; letter-spacing: .16em; line-height: 1; user-select: none;
+      font-size: clamp(2.4rem, 5.2vw, 4.4rem); color: rgba(215,226,234,.62);
+      transition: color .4s ease, text-shadow .4s ease; }
+    .side-avatar { width: clamp(120px, 13vw, 180px); height: clamp(120px, 13vw, 180px); border-radius: 50%;
+      overflow: hidden; border: 2px solid rgba(61,111,242,.6);
+      box-shadow: 0 18px 44px rgba(0,0,0,.6), 0 0 36px rgba(61,111,242,.22);
+      opacity: .68; transform: scale(.94);
+      transition: opacity .45s ease, transform .45s ease, box-shadow .45s ease, border-color .45s ease;
+      background: rgba(12,12,12,.6); }
+    .side-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+    .side-tag:hover .side-art { color: #EAF3FF; text-shadow: 0 0 26px rgba(61,111,242,.9); }
+    .side-tag:hover .side-avatar { opacity: 1; transform: scale(1.07);
+      box-shadow: 0 18px 44px rgba(0,0,0,.6), 0 0 44px rgba(61,111,242,.45);
+      border-color: rgba(61,111,242,.95); }
+    @media (max-width: 639px) {
+      .side-avatar { opacity: .85; transform: scale(1); }
+      .side-art { color: rgba(215,226,234,.8); }
+    }
+
+    /* 自定义鼠标光标：白色箭头 + 黑边，科技感（加大版） */
+    .custom-cursor { position: fixed; left: 0; top: 0; width: 48px; height: 48px; transform-origin: top left;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M4 2 L4 19 L8.5 14.6 L11.4 20.6 L14 19.2 L11.1 13.4 L17.6 13.4 Z' fill='%23ffffff' stroke='%23000000' stroke-width='1.7' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") left top / 100% 100% no-repeat;
+      filter: drop-shadow(0 1px 3px rgba(0,0,0,.6));
+      pointer-events: none; z-index: 9999; will-change: transform; display: none; }
+    /* 单点门控：仅在 JS 确认有真实鼠标时才启用自定义光标并隐藏系统光标，确保任何情况只有一种光标 */
+    .cursor-on .custom-cursor { display: block; }
+    .cursor-on, .cursor-on * { cursor: none !important; }
+    .custom-cursor.hovering { width: 60px; height: 60px; }
+
+    /* MARQUEE — 作品滚动跑马灯 */
+    .marquee-section { background:#0C0C0C; padding: 2.4rem 0; overflow: hidden; position: relative;
+      border-top: 1px solid rgba(61,111,242,.14); border-bottom: 1px solid rgba(61,111,242,.14); }
+    .marquee-label { text-align:center; color: rgba(215,226,234,.5); font-size: 11px; letter-spacing:.32em;
+      text-transform: uppercase; margin-bottom: 1.4rem; }
+    .marquee-view { display:flex; flex-direction:column; gap:14px;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+    .marquee-row { display:flex; gap:14px; width:max-content; will-change:transform; }
+    .marquee-row.left { animation: marqueeL 46s linear infinite; }
+    .marquee-row.right { animation: marqueeR 52s linear infinite; }
+    .marquee-row:hover { animation-play-state: paused; }
+    @keyframes marqueeL { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @keyframes marqueeR { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+    .marquee-item { position: relative; width: clamp(220px,22vw,290px); height: clamp(140px,14vw,185px); border-radius:18px;
+      overflow:hidden; flex-shrink:0; border:1px solid rgba(255,255,255,.08); box-shadow:0 10px 30px rgba(0,0,0,.45); background:#111; }
+    .marquee-item img { width:100%; height:100%; object-fit:cover; display:block; transition: transform .5s ease; }
+    .marquee-item:hover img { transform: scale(1.06); }
+    .marquee-item.mq-item--paper { background: #0b0b0b; }
+    .marquee-item.mq-item--paper img { object-fit: contain; padding: 8px; }
+    .marquee-item.mq-item--dark { background: #0b0b0b; }
+    .marquee-item.mq-item--dark img { object-fit: contain; padding: 8px; }
+    /* Research 重设计：编号渐变 + 标题 + 静态标签 */
+    .research-num { background: linear-gradient(120deg,#3D6FF2,#B600A8); -webkit-background-clip: text; background-clip: text; color: transparent; line-height: .9; }
+    .research-title { font-size: clamp(1.4rem,3vw,2.4rem); font-weight: 800; color: #0C0C0C; letter-spacing: -0.02em; }
+    .research-tag--static { cursor: default; }
+    .research-tag--static:hover { background: rgba(12,12,12,.03); border-color: rgba(12,12,12,.16); color: #0C0C0C; transform: none; }
+    /* About 引导点击图标 */
+    .about-cta { display: inline-flex; align-items: center; gap: 12px; margin-top: 8px; text-decoration: none; }
+    .about-cta-label { font-size: clamp(1rem,2vw,1.3rem); font-weight: 700; color: #EAF1FF; }
+    .about-cta-icon { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff;
+      background: linear-gradient(123deg,#18011F 7%,#B600A8 37%,#3D6FF2 72%,#BE4C00 100%);
+      box-shadow: 0 4px 4px rgba(181,1,167,.25), 4px 4px 12px #3D6FF2 inset; outline: 2px solid #fff; outline-offset: -3px;
+      animation: ctaBounce 1.6s ease-in-out infinite; }
+    .about-cta-icon svg { width: 24px; height: 24px; }
+    .about-cta:hover .about-cta-icon { animation-play-state: paused; }
+    @keyframes ctaBounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
+    .about-contact-link { display: inline-block; margin-top: 14px; font-size: clamp(1rem,2vw,1.3rem); font-weight: 700; color: #FF4D9E; text-decoration: none; transition: transform .25s ease, color .25s ease; }
+    .about-contact-link:hover { transform: scale(1.05); color: #3D6FF2; }
+    .mq-cap { position:absolute; left:0; right:0; bottom:0; padding:14px 13px 11px;
+      background:linear-gradient(to top, rgba(6,8,16,.95) 6%, rgba(6,8,16,.6) 52%, transparent);
+      display:flex; flex-direction:column; align-items:flex-start; gap:5px; pointer-events:none; }
+    .mq-cat { font-size:10px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#0C0C0C; padding:2px 9px; border-radius:999px; }
+    .mq-title { font-size:13.5px; font-weight:600; color:#EAF1FF; line-height:1.2; }
+
+    /* About — ID Card（参考 xmmxovo「关于我」信息卡结构） */
+    .tag-chip { display:inline-flex; align-items:center; gap:6px; font-size: clamp(.8rem,1.5vw,.98rem); font-weight:600; color:#EAF1FF; padding:8px 16px; border-radius:999px; border:1px solid rgba(61,111,242,.35); background:rgba(61,111,242,.08); white-space:nowrap; }
+    .tag-chip-soft { display:inline-flex; align-items:center; gap:6px; font-size: clamp(.78rem,1.4vw,.92rem); font-weight:500; color:#BFD0E6; padding:7px 14px; border-radius:999px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); white-space:nowrap; }
+
+
+    /* research 折叠 */
+    .research-detail { max-height: 0; overflow: hidden; transition: max-height .45s ease; }
+    .research-detail.open { max-height: 600px; }
+    .research-toggle { width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(61,111,242,.4); background: rgba(61,111,242,.06); color: #3D6FF2; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all .25s ease; flex-shrink: 0; }
+    .research-toggle:hover { background: rgba(61,111,242,.2); }
+    .research-toggle.open { transform: rotate(45deg); }
+    /* research 条目与可见文字（白底必须深色，否则继承全站浅色而看不见） */
+    .research-item { border-top: 1px solid rgba(12,12,12,.10); }
+    .research-item:first-child { border-top: none; }
+    .research-num { color: #0C0C0C; line-height: .9; }
+    .research-desc { padding-left: 14px; }
+    @media (min-width: 640px) { .research-desc { padding-left: 30px; } }
+    .research-desc { color: #0C0C0C; }
+    .research-tag { display: inline-flex; align-items: center; padding: 7px 16px; border-radius: 999px;
+      border: 1px solid rgba(12,12,12,.16); background: rgba(12,12,12,.03); color: #0C0C0C;
+      font-size: clamp(.82rem,1.4vw,1rem); font-weight: 600; text-decoration: none; transition: all .22s ease; }
+    .research-tag[href] { border-color: rgba(12,12,12,.28); background: rgba(61,111,242,.07); }
+    .research-tag:hover { background: rgba(61,111,242,.10); border-color: rgba(61,111,242,.55); color: #2350d6; transform: translateY(-1px); }
+    .research-tag[href]:hover { background: rgba(61,111,242,.14); border-color: rgba(61,111,242,.65); color: #1a45c0; transform: translateY(-1px) scale(1.03); }
+    /* Scroll-reveal expand for Research items — enhancement ONLY.
+       Without JS (.js absent) items are fully visible. With JS, description+tags
+       start collapsed and unfold when scrolled into view. No flash-out risk. */
+    .reveal.js .research-item .research-desc,
+    .reveal.js .research-item .research-tags {
+      max-height: 0; opacity: 0; overflow: hidden; transform: translateY(10px);
+      transition: max-height .55s cubic-bezier(.22,1,.36,1), opacity .5s ease, transform .55s cubic-bezier(.22,1,.36,1), margin-top .55s ease;
+    }
+    .reveal.js .research-item .research-tags { margin-top: 0; }
+    .reveal.js .research-item.open .research-desc,
+    .reveal.js .research-item.open .research-tags { max-height: 260px; opacity: 1; transform: none; }
+    .reveal.js .research-item.open .research-tags { margin-top: 12px; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal.js .research-item .research-desc,
+      .reveal.js .research-item .research-tags { max-height: none; opacity: 1; transform: none; margin-top: 0; }
+      .reveal.js .research-item.open .research-tags { margin-top: 12px; }
+    }
+</style>
+</head>
+<body class="font-sans text-mist">
+  <div id="root">
+    <div class="custom-cursor"></div>
+    <!-- NAV -->
+    <nav id="siteNav" class="site-nav flex justify-between items-end px-6 md:px-10 pt-6 md:pt-8 text-sm md:text-lg lg:text-[1.4rem] font-medium uppercase tracking-wider text-mist">
+      <a href="#hero" class="hover:opacity-70 transition-opacity duration-200">Audrey Zhan</a>
+      <div class="flex gap-5 md:gap-10 items-end">
+        <a href="#about" class="hover:opacity-70 transition-opacity duration-200" data-zh="👤 关于我" data-en="👤 About me">👤 关于我</a>
+        <a href="#publications" class="hover:opacity-70 transition-opacity duration-200" data-zh="🔬 研究" data-en="🔬 Research">🔬 研究</a>
+        <a href="#showcase" class="hover:opacity-70 transition-opacity duration-200" data-zh="🎬 演示" data-en="🎬 Demo">🎬 演示</a>
+        <a href="#projects" class="hover:opacity-70 transition-opacity duration-200" data-zh="🧩 作品" data-en="🧩 Projects">🧩 作品</a>
+        <a href="#contact" class="hover:opacity-70 transition-opacity duration-200" data-zh="✉️ 联系" data-en="✉️ Contact">✉️ 联系</a>
+        <button id="langBtn" class="ml-2 px-3 py-1 rounded-full border border-bluex text-bluex text-xs hover:bg-bluex/10 transition">EN / 中</button>
+      </div>
+    </nav>
+
+    <!-- HERO（hero-v11 定稿版） -->
+    <section id="hero" class="relative h-screen min-h-[660px] overflow-x-clip px-6 md:px-10 pt-24 md:pt-28 flex flex-col">
+      <div class="hero-matrix"></div>
+      <div class="hero-floor"></div>
+      <div class="hero-vignette"></div>
+      <div class="hero-keyboard-bg"></div>
+      <div id="heroParticles"></div>
+
+      <!-- 导航 -->
+
+
+      <!-- 巨型标题（方案 B：居上移、字号适配显示全名） -->
+      <div class="relative z-0 flex-1 flex items-start justify-center overflow-hidden pt-12">
+        <h1 class="hero-heading font-black uppercase tracking-tight leading-none whitespace-nowrap w-full text-center text-[7.5vw] sm:text-[8vw] md:text-[8.8vw] lg:text-[9.5vw] mt-6 sm:mt-4 md:mt-8"
+            data-zh="Hi, I'm Audrey Zhan" data-en="Hi, I'm Audrey Zhan">Hi, I&apos;m Audrey Zhan</h1>
+      </div>
+
+      <!-- 两侧：艺术字 + 小头像 -->
+      <div class="side-tag left-[3%] sm:left-[5%] md:left-[7%] top-[26%] sm:top-[24%]">
+        <div class="side-avatar"><img src="audrey-3d-skate-scene.png" alt="技术面 — 滑板人物" loading="lazy" /></div>
+        <span class="side-art">TECH</span>
+      </div>
+      <div class="side-tag right-[3%] sm:right-[5%] md:right-[7%] top-[26%] sm:top-[24%]">
+        <div class="side-avatar"><img src="audrey-3d-cello-seated.png" alt="艺术面 — 坐着拉大提琴" loading="lazy" /></div>
+        <span class="side-art">ART</span>
+      </div>
+
+      <!-- 主形象（蓝裙子，磁吸） -->
+      <div class="portrait-wrap absolute left-1/2 -translate-x-1/2 z-10 w-[300px] sm:w-[400px] md:w-[500px] lg:w-[620px] top-1/2 -translate-y-1/2">
+        <div class="portrait-glow"></div>
+        <div class="magnet pointer-events-auto">
+          <img src="audrey-3d-playful-cutout.png" alt="Audrey — 蓝裙子主形象" class="w-[300px] sm:w-[400px] md:w-[500px] lg:w-[620px] h-auto select-none" draggable="false" />
+        </div>
+      </div>
+
+      <!-- 底部栏 -->
+      <div class="relative z-20 flex justify-between items-end pb-7 sm:pb-8 md:pb-10 pt-6">
+        <p class="text-[#D7E2EA] font-light tracking-wide leading-snug max-w-[220px] sm:max-w-[320px] md:max-w-[380px]"
+           style="font-size: clamp(.72rem, 1.3vw, 1.4rem)"
+           data-zh="欢迎来到我的小宇宙 ✨ 我研究具身智能，vibcoding一些实用小程序，也拉大提琴、画钢笔画、滑滑板，交个朋友吧~"
+           data-en="Welcome to my little universe ✨ I explore embodied AI, vibe-code handy little apps, and play cello, sketch & skate. Let's be friends~">欢迎来到我的小宇宙 ✨ 我研究具身智能，vibcoding一些实用小程序，也拉大提琴、画钢笔画、滑滑板，交个朋友吧~</p>
+        <a href="#contact" class="rounded-full px-7 py-3 sm:px-10 sm:py-3.5 md:px-12 md:py-4 text-xs sm:text-sm md:text-base font-medium uppercase tracking-widest text-white whitespace-nowrap"
+           style="background:linear-gradient(123deg,#18011F 7%,#B600A8 37%,#3D6FF2 72%,#BE4C00 100%);box-shadow:0 4px 4px rgba(181,1,167,.25),4px 4px 12px #3D6FF2 inset;outline:2px solid #fff;outline-offset:-3px;"
+           data-zh="联系我" data-en="Contact Me">联系我</a>
+      </div>
+
+      <!-- 钢琴键盘底色（宽幅，人物站在其上）+ 音符 -->
+      <div class="piano-strip hidden md:block">
+        <div class="note" style="left:12%;top:-64px;font-size:30px;">♪</div>
+        <div class="note" style="right:14%;top:-46px;font-size:22px;animation-delay:1.4s;">♫</div>
+        <div class="note" style="right:26%;top:-72px;font-size:16px;animation-delay:2.4s;">♬</div>
+        <div id="piano" class="piano"></div>
+      </div>
+    </section>
+
+    <!-- MARQUEE — 作品滚动跑马灯 -->
+    <section class="marquee-section">
+      <p class="marquee-label" data-zh="我做的产品 · 知识管理 / 求职 AI / 企业流程 / 医疗 AI" data-en="Products I built · Knowledge / Job AI / Workflow / Medical AI">我做的产品 · 知识管理 / 求职 AI / 企业流程 / 医疗 AI</p>
+      <div class="marquee-view">
+        <div class="marquee-row left" id="mqLeft"></div>
+        <div class="marquee-row right" id="mqRight"></div>
+      </div>
+    </section>
+
+
+    <!-- ABOUT -->
+    <section id="about" class="relative min-h-screen px-6 sm:px-10 md:px-14 py-20 flex flex-col justify-center gap-10 sm:gap-12 md:gap-14 text-left">
+      <span class="corner top-[4%] left-[4%]">🎻</span>
+      <span class="corner bottom-[8%] left-[6%]">🖌️</span>
+      <span class="corner top-[4%] right-[4%]">&lt;/&gt;</span>
+      <span class="corner bottom-[8%] right-[6%]">🎤</span>
+
+      <div class="max-w-4xl mx-auto w-full">
+        <p class="text-bluex text-xs uppercase tracking-[0.3em] font-bold fade" data-zh="关于我" data-en="About me">关于我</p>
+
+        <!-- 中文大字：左对齐，重点色块高亮 -->
+        <div class="lang-zh">
+          <p class="about-headline mt-5 fade" style="font-size: clamp(2.2rem, 6.2vw, 4.6rem)">
+            我是 <span class="hi-pink">涵灵</span>，<br>
+            朋友们叫我 <span class="hi-blue">00</span>，<br>
+            <span class="hi-orange">读博ing~</span>
+          </p>
+        </div>
+
+        <!-- English big headline: left-aligned with highlight blocks -->
+        <div class="lang-en">
+          <p class="about-headline mt-5 fade" style="font-size: clamp(2rem, 5.6vw, 4rem)">
+            I'm <span class="hi-pink">Hanling</span>,<br>
+            friends call me <span class="hi-blue">00</span>,<br>
+            <span class="hi-orange">PhD-ing~</span>
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5 mt-8 mb-6 fade">
+          <span class="tag-chip">🎓 交大cs读博ing</span>
+          <span class="tag-chip">🛠️ 天大机械硕士</span>
+          <span class="tag-chip">🌟 2001·湖北武汉</span>
+        </div>
+
+        <p id="reveal" class="font-medium leading-relaxed max-w-2xl fade" style="font-size: clamp(1rem,2vw,1.3rem); color:#D7E2EA"
+           data-zh="我是涵灵，可以简称00，现在在上海交通大学读计算机博士。本科数据科学与大数据技术专业，硕士在天津大学读机械，智能人机交互方向。我研究怎么在暗光里、在晃动中、在无标定的镜头下，依然让机器读懂人的手势。研究之外，我从小拉大提琴、也爱唱歌，也爱踩滑板找点失控的乐趣。比起千篇一律，我更喜欢感受新事物。"
+           data-en="I'm Hanling — call me 00 for short — now a Computer Science PhD at Shanghai Jiao Tong University. I did my bachelor's in Data Science and Big Data Technology, and my master's in Mechanical Engineering at Tianjin University, focused on intelligent human–computer interaction. I study how machines can still read the language of the hand — in the dark, in motion, through cameras that were never calibrated. Outside research I've played the cello since childhood, love singing, and skate for the small thrill of losing control. I'd rather feel new things than blend into the ordinary.">我是涵灵，可以简称00，现在在上海交通大学读计算机博士；本科数据科学与大数据技术专业，硕士在天津大学读机械，智能人机交互方向。我研究怎么在暗光里、在晃动中、在无标定的镜头下，依然让机器读懂人的手势。研究之外，我从小拉大提琴、也爱唱歌，也爱踩滑板找点失控的乐趣。比起千篇一律，我更喜欢感受新事物。</p>
+
+        <a href="#contact" class="about-contact-link fade" data-zh="认识一下？点这里联系我 →" data-en="Wanna meet? Contact me →">认识一下？点这里联系我 →</a>
+      </div>
+    </section>
+
+    <!-- RESEARCH -->
+    <section id="research" class="bg-[#E6ECF4] rounded-t-[40px] sm:rounded-t-[50px] md:rounded-t-[60px] px-5 sm:px-8 md:px-10 pt-6 sm:pt-8 md:pt-10 pb-12 sm:pb-14 md:pb-16 scroll-mt-20">
+      <div class="max-w-5xl mx-auto reveal">
+
+        <!-- 01 科研 → 可点击标签跳转 Publications -->
+        <div class="research-item flex gap-3 sm:gap-6 py-5 sm:py-6 md:py-7 fade">
+          <div class="shrink-0 flex items-center">
+            <span class="research-num font-black leading-none" style="font-size: clamp(2.4rem,7vw,92px)">01</span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <h3 class="research-title" data-zh="科研主线" data-en="Research Focus">科研主线</h3>
+            <p class="research-desc" data-zh="在暗光、晃动、无标定的镜头下，让机器读懂人的手势。" data-en="Reading the hand in the dark, in motion, through uncalibrated cameras.">在暗光、晃动、无标定的镜头下，让机器读懂人的手势。</p>
+            <div class="research-tags flex flex-wrap gap-3 mt-3">
+              <a href="#publications" class="research-tag" data-zh="📄 DimHand · 动态暗光基准 ↗" data-en="📄 DimHand · Low-Light ↗">📄 DimHand · 动态暗光基准 ↗</a>
+              <a href="#publications" class="research-tag" data-zh="📄 ICXR · 免标定座舱 ↗" data-en="📄 ICXR · In-Cabin ↗">📄 ICXR · 免标定座舱 ↗</a>
+              <a href="#publications" class="research-tag" data-zh="📄 MGDHand · IMU 蒸馏 ↗" data-en="📄 MGDHand · IMU ↗">📄 MGDHand · IMU 蒸馏 ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 02 平台 & 工作台 → 跳转作品区 -->
+        <div class="research-item flex gap-3 sm:gap-6 py-5 sm:py-6 md:py-7 fade">
+          <div class="shrink-0 flex items-center">
+            <span class="research-num font-black leading-none" style="font-size: clamp(2.4rem,7vw,92px)">02</span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <h3 class="research-title" data-zh="探索发现" data-en="Exploration &amp; Discovery">探索发现</h3>
+            <p class="research-desc" data-zh="把研究落进能用的产品，vibecoding 一些实用小程序。" data-en="Turning research into usable products — vibe-coding handy little apps.">把研究落进能用的产品，vibecoding 一些实用小程序。</p>
+            <div class="research-tags flex flex-wrap gap-3 mt-3">
+              <a href="#projects" class="research-tag" data-zh="🖥️ 灵职 · 求职简历平台 ↗" data-en="🖥️ LingZhi · Career ↗">🖥️ 灵职 · 求职简历平台 ↗</a>
+              <a href="#projects" class="research-tag" data-zh="🖥️ 灵记 · 笔记工作台 ↗" data-en="🖥️ LingJi · Workbench ↗">🖥️ 灵记 · 笔记工作台 ↗</a>
+              <a href="#projects" class="research-tag" data-zh="🖥️ WRCB · 外包管理 ↗" data-en="🖥️ WRCB · Vendor Mgmt ↗">🖥️ WRCB · 外包管理 ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 03 爱好 → 非跳转标签 -->
+        <div class="research-item flex gap-3 sm:gap-6 py-5 sm:py-6 md:py-7 fade">
+          <div class="shrink-0 flex items-center">
+            <span class="research-num font-black leading-none" style="font-size: clamp(2.4rem,7vw,92px)">03</span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <h3 class="research-title" data-zh="生活碎片" data-en="Life Snippets">生活碎片</h3>
+            <p class="research-desc" data-zh="研究之外，用手和身体感受世界。" data-en="Outside research, I feel the world with my hands and body.">研究之外，用手和身体感受世界。</p>
+            <div class="research-tags flex flex-wrap gap-3 mt-3">
+              <span class="research-tag research-tag--static">🎻 大提琴</span>
+              <span class="research-tag research-tag--static">🏕️ 露营</span>
+              <span class="research-tag research-tag--static">🎤 唱歌</span>
+              <span class="research-tag research-tag--static">🛹 滑板</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PUBLICATIONS -->
+    <section id="publications" class="bg-ink px-5 sm:px-8 md:px-10 pt-14 sm:pt-18 md:pt-24 pb-8 sm:pb-10 md:pb-14 -mt-10 sm:-mt-12 md:-mt-14 relative z-10">
+      <h2 class="hero-heading font-black uppercase text-center mb-10" style="font-size: clamp(3rem,12vw,160px)">Publications</h2>
+      <div class="flex justify-center mb-12">
+        <a href="https://scholar.google.com/citations?user=vvJ61usAAAAJ&hl=en&oi=sra" target="_blank" rel="noopener"
+           class="rounded-full px-8 py-3 text-sm uppercase tracking-widest border-2 border-mist text-mist hover:bg-mist/10 transition" data-zh="Google Scholar" data-en="Google Scholar">Google Scholar</a>
+      </div>
+      <div class="pub-list">
+        <!-- DimHand: ACM MM 2026 (most recent) -->
+        <article class="pub-card fade">
+          <div class="pub-thumb">
+            <img src="screenshots/dimhand/dimhand-teaser.png" alt="DimHand teaser figure" loading="lazy"/>
+          </div>
+          <div class="pub-body">
+            <div class="pub-badge">Accepted · ACM MM 2026</div>
+            <a href="https://hanlingzhan.github.io/DimHand/" target="_blank" rel="noopener"
+               class="pub-title transition-colors"
+               data-zh="DimHand: A Large-Scale Benchmark for Hand Pose Estimation under Dynamic Low-Light Conditions"
+               data-en="DimHand: A Large-Scale Benchmark for Hand Pose Estimation under Dynamic Low-Light Conditions">DimHand: A Large-Scale Benchmark for Hand Pose Estimation under Dynamic Low-Light Conditions</a>
+            <p class="pub-authors"><strong>Hanling Zhan</strong>, Pengfei Ren, Haoyang Zhang, Xinyi Wang, Liang Xie, Erwei Yin</p>
+            <p class="pub-venue">ACM Multimedia 2026 (MM '26) · Project site online</p>
+            <div class="pub-actions">
+              <a href="https://hanlingzhan.github.io/DimHand/" target="_blank" rel="noopener">Project ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- MGDHand: CVPR 2026 -->
+        <article class="pub-card fade">
+          <div class="pub-thumb">
+            <img src="screenshots/mgdhand-method.png" alt="MGDHand method figure" loading="lazy"/>
+          </div>
+          <div class="pub-body">
+            <div class="pub-badge">Published · CVPR 2026</div>
+            <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Wang_MGDHand_Multi-Granularity_Prior-to-Inertial_Distillation_Framework_for_Sequential_3D_Hand_Pose_CVPR_2026_paper.html" target="_blank" rel="noopener"
+               class="pub-title transition-colors"
+               data-zh="MGDHand: Multi-Granularity Prior-to-Inertial Distillation Framework for Sequential 3D Hand Pose Estimation from Sparse IMUs"
+               data-en="MGDHand: Multi-Granularity Prior-to-Inertial Distillation Framework for Sequential 3D Hand Pose Estimation from Sparse IMUs">MGDHand: Multi-Granularity Prior-to-Inertial Distillation Framework for Sequential 3D Hand Pose Estimation from Sparse IMUs</a>
+            <p class="pub-authors">Xinyi Wang, Pengfei Ren, Haoyang Zhang, <strong>Hanling Zhan</strong>, Yingxi Li, Liang Xie, Yue Gao, Erwei Yin</p>
+            <p class="pub-venue">Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition · pp. 13996–14005</p>
+            <div class="pub-actions">
+              <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Wang_MGDHand_Multi-Granularity_Prior-to-Inertial_Distillation_Framework_for_Sequential_3D_Hand_Pose_CVPR_2026_paper.html" target="_blank" rel="noopener">PDF ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ICXR 2025 -->
+        <article class="pub-card fade">
+          <div class="pub-thumb">
+            <img src="screenshots/icxr/icxr-teaser.jpg" alt="ICXR representative figure" loading="lazy"/>
+          </div>
+          <div class="pub-body">
+            <div class="pub-badge">Published · ICXR 2025</div>
+            <a href="https://doi.org/10.1007/978-981-95-7195-6_8" target="_blank" rel="noopener"
+               class="pub-title transition-colors"
+               data-zh="Calibration-Free Multi-view 3D Hand Pose Estimation for XR Cockpit Interactions"
+               data-en="Calibration-Free Multi-view 3D Hand Pose Estimation for XR Cockpit Interactions">Calibration-Free Multi-view 3D Hand Pose Estimation for XR Cockpit Interactions</a>
+            <p class="pub-authors"><strong>Hanling Zhan</strong>, Xiaolong Liu, Baojun Chen, Meng Gai, Jun Cao, Liang Xie, Haoyang Zhang, Erwei Yin</p>
+            <p class="pub-venue">LNCS 16428, pp. 133–150 · Springer</p>
+            <div class="pub-actions">
+              <a href="https://doi.org/10.1007/978-981-95-7195-6_8" target="_blank" rel="noopener">DOI ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SHOWCASE: focus reel -->
+    <section id="showcase" class="bg-ink px-5 sm:px-8 md:px-10 pt-24 sm:pt-32 md:pt-40 pb-8 sm:pb-10 md:pb-12 relative overflow-hidden">
+      <div class="text-center mb-14 fade">
+        <p class="text-bluex text-xs uppercase tracking-[0.3em]" data-zh="研究成果 · 作品动态" data-en="Research & Works in Motion">研究成果 · 作品动态</p>
+        <h2 class="hero-heading font-black uppercase" style="font-size: clamp(2.8rem,10vw,140px)" data-zh="Demo" data-en="Demo">Demo</h2>
+      </div>
+
+      <div class="demo-reel">
+        <!-- LingJi -->
+        <div class="demo-panel">
+          <div class="demo-media">
+            <iframe data-src="https://player.bilibili.com/player.html?isOutside=true&amp;aid=117074433154738&amp;bvid=BV13gui6yEMH&amp;cid=40796555111&amp;p=1&amp;autoplay=1" loading="lazy" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" allow="autoplay; encrypted-media; fullscreen; picture-in-picture"></iframe>
+          </div>
+          <div class="demo-meta">
+            <span class="demo-tag" data-zh="All-in-One Workbench" data-en="All-in-One Workbench">All-in-One Workbench</span>
+            <div class="demo-cap" data-zh="灵记 · 你的科研与生活中枢 | LingJi All-in-One Workbench" data-en="灵记 · 你的科研与生活中枢 | LingJi All-in-One Workbench">灵记 · 你的科研与生活中枢 | LingJi All-in-One Workbench</div>
+          </div>
+        </div>
+        <!-- DimHand -->
+        <div class="demo-panel demo-panel--cover">
+          <div class="demo-cover demo-cover--contain demo-cover--paper">
+            <img src="screenshots/dimhand/dimhand-teaser.png" alt="DimHand 研究示意" loading="lazy"/>
+            <button class="demo-play" type="button" aria-label="播放 DimHand 演示">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+          </div>
+          <div class="demo-media" hidden>
+            <iframe data-src="https://www.youtube.com/embed/id0-x4I1rnY?autoplay=1&amp;rel=0" title="DimHand Project Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div class="demo-meta">
+            <span class="demo-tag" data-zh="ACM MM 2026" data-en="ACM MM 2026">ACM MM 2026</span>
+            <div class="demo-cap" data-zh="DimHand: A Large-Scale Benchmark for Hand Pose Estimation under Dynamic Low-Light Conditions" data-en="DimHand: A Large-Scale Benchmark for Hand Pose Estimation under Dynamic Low-Light Conditions">DimHand: A Large-Scale Benchmark for Hand Pose Estimation under Dynamic Low-Light Conditions</div>
+          </div>
+        </div>
+        <!-- ICXR -->
+        <div class="demo-panel demo-panel--cover">
+          <div class="demo-cover demo-cover--contain">
+            <img src="screenshots/icxr/icxr-teaser.jpg" alt="ICXR representative figure" loading="lazy"/>
+            <button class="demo-play" type="button" aria-label="播放 ICXR 演示">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+          </div>
+          <div class="demo-media" hidden>
+            <iframe data-src="https://www.youtube.com/embed/sEobw5FVcWA?autoplay=1&amp;rel=0" title="ICXR Project Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div class="demo-meta">
+            <span class="demo-tag" data-zh="ICXR 2025" data-en="ICXR 2025">ICXR 2025</span>
+            <div class="demo-cap" data-zh="Calibration-Free Multi-view 3D Hand Pose Estimation for XR Cockpit Interactions" data-en="Calibration-Free Multi-view 3D Hand Pose Estimation for XR Cockpit Interactions">Calibration-Free Multi-view 3D Hand Pose Estimation for XR Cockpit Interactions</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIBE-CODED CREATIONS -->
+    <section id="projects" class="bg-ink px-5 sm:px-8 md:px-10 py-20 relative z-10 overflow-hidden scroll-mt-24">
+      <div class="proj-glow"></div>
+      <p class="vc-eyebrow fade">Creations</p>
+      <h2 class="vc-title-main fade" data-zh="Vibe Workshop" data-en="Vibe Workshop">Vibe Workshop</h2>
+      <p class="vc-sub fade" data-zh="深夜 vibe 编程时顺手写的代码副产品。不完美，但能用，而且总有意思。"
+         data-en="Code byproducts generated during late-night vibe coding sessions. Imperfect, functional, and always interesting.">Code byproducts generated during late-night vibe coding sessions. Imperfect, functional, and always interesting.</p>
+
+      <div class="vc-grid">
+        <!-- 01 灵记 -->
+        <div class="vc-card fade">
+          <img class="vc-thumb" loading="lazy" src="screenshots/lingji/lingji-workbench.jpg" alt="灵记 LingJi 工作台"/>
+          <div class="vc-body">
+            <span class="vc-cat" style="background:#3D6FF2">知识管理 · Knowledge</span>
+            <h3 class="vc-name">灵记 LingJi</h3>
+            <p class="vc-desc" data-zh="把网页、笔记、灵感收进一个能对话的知识库，随时问它要答案。"
+               data-en="A knowledge base that talks back — drop in pages, notes and ideas, then just ask.">把网页、笔记、灵感收进一个能对话的知识库，随时问它要答案。</p>
+            <a class="vc-link" href="https://hanlingzhan.github.io/lingji/" target="_blank" rel="noopener">Open ↗</a>
+          </div>
+        </div>
+        <!-- 02 灵职 -->
+        <div class="vc-card fade">
+          <img class="vc-thumb" loading="lazy" src="screenshots/lingzhi/lingzhi-smart-resume.png" alt="灵职 LingZhi 智能简历"/>
+          <div class="vc-body">
+            <span class="vc-cat" style="background:#2ecc71">求职 AI · Job AI</span>
+            <h3 class="vc-name">灵职 LingZhi</h3>
+            <p class="vc-desc" data-zh="简历知识库 + 智能简历 + 岗位匹配，把求职这件麻烦事自动化。"
+               data-en="Resume knowledge base, smart resumes and job matching — automating the job hunt.">简历知识库 + 智能简历 + 岗位匹配，把求职这件麻烦事自动化。</p>
+            <a class="vc-link" href="#contact" data-zh="欢迎咨询" data-en="Get in touch">Get in touch</a>
+          </div>
+        </div>
+        <!-- 03 WRCB -->
+        <div class="vc-card fade">
+          <img class="vc-thumb" loading="lazy" src="screenshots/wrcb/wrcb-workbench.png" alt="WRCB 企业流程工作台"/>
+          <div class="vc-body">
+            <span class="vc-cat" style="background:#9b59b6">企业流程 · Workflow</span>
+            <h3 class="vc-name">WRCB</h3>
+            <p class="vc-desc" data-zh="给外贸企业做的合规与流程工作台：合同比对、供应商台账、办公助手。"
+               data-en="A compliance & workflow workbench for trade firms: contract diff, vendor ledger, office assist.">给外贸企业做的合规与流程工作台：合同比对、供应商台账、办公助手。</p>
+            <a class="vc-link" href="#contact" data-zh="欢迎咨询" data-en="Get in touch">Get in touch</a>
+          </div>
+        </div>
+        <!-- 04 Clinical Hand -->
+        <div class="vc-card fade">
+          <img class="vc-thumb" loading="lazy" src="screenshots/clinical-hand/clinical-web-report.jpg" alt="Clinical Hand 报告页"/>
+          <div class="vc-body">
+            <span class="vc-cat" style="background:#1abc9c">医疗 AI · Medical</span>
+            <h3 class="vc-name">Clinical Hand</h3>
+            <p class="vc-desc" data-zh="手部神经损伤筛查系统：用姿态估计做早筛，把研究落进真实场景。"
+               data-en="A hand nerve-injury screening system — putting pose estimation to work in the clinic.">手部神经损伤筛查系统：用姿态估计做早筛，把研究落进真实场景。</p>
+            <a class="vc-link" href="#contact" data-zh="欢迎咨询" data-en="Get in touch">Get in touch</a>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- CONTACT / FOOTER -->
+    <footer id="contact" class="site-footer px-5 sm:px-8 md:px-10 py-16 sm:py-18 md:py-20 text-center">
+      <div class="footer-glow"></div>
+      <p class="footer-praise" data-zh="只要你开始做了，<span class='hl'>就很厉害了</span>。<br>一起交流吧～"
+         data-en="The moment you start, you're already <span class='hl'>killing it</span>.<br>Let's chat ~">只要你开始做了，<span class="hl">就很厉害了</span>。<br>一起交流吧～</p>
+      <p class="footer-sub" data-zh="想聊聊研究、合作，或者只是交个朋友？点一下，把联系方式交给你。"
+         data-en="Wanna talk research, collab, or just make a friend? Tap below and I'll hand you my contacts.">想聊聊研究、合作，或者只是交个朋友？点一下，把联系方式交给你。</p>
+
+      <button id="revealContact" class="reveal-btn" type="button" aria-expanded="false">
+        <span class="rb-label" data-zh="Pick Me!" data-en="Pick Me!">Pick Me!</span>
+        <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+      </button>
+
+      <div id="contactReveal" class="contact-reveal">
+        <a href="mailto:hanlingzhan@163.com" class="contact-btn">📧 hanlingzhan@163.com</a>
+        <button id="wxCopy" class="contact-btn wx" data-wx="Blessed_Cnc" type="button">💬 WeChat · Blessed_Cnc<span class="copy-hint">点击复制</span></button>
+      </div>
+
+      <div class="footer-base">
+        <span>© 2026 <b>涵灵 Audrey</b></span>
+        <span class="dot">·</span>
+        <span>Made with vibes &amp; late nights</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // language toggle
+    const root = document.documentElement;
+    function applyLang() {
+      const zh = root.classList.contains('lang-zh');
+      document.querySelectorAll('[data-zh][data-en]').forEach(el => {
+        el.innerHTML = zh ? el.getAttribute('data-zh') : el.getAttribute('data-en');
+      });
+    }
+    document.getElementById('langBtn').addEventListener('click', () => {
+      root.classList.toggle('lang-zh');
+      root.classList.toggle('lang-en');
+      applyLang();
+    });
+    applyLang();
+
+    // Research items: unfold description+tags when scrolled into view.
+    // Robust: only collapses when JS is ready; if JS/observer fails, content stays visible.
+    (function initResearchReveal() {
+      const wrap = document.querySelector('#research .reveal');
+      if (!wrap || !('IntersectionObserver' in window)) return;
+      document.documentElement.classList.add('js'); // enable collapse CSS only now
+      const items = wrap.querySelectorAll('.research-item');
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('open'); io.unobserve(e.target); } });
+      }, { threshold: 0.35 });
+      items.forEach(it => io.observe(it));
+      // Safety: open anything already on screen after load (defends against layout shift)
+      window.addEventListener('load', () => {
+        items.forEach(it => { if (it.getBoundingClientRect().top < window.innerHeight) it.classList.add('open'); });
+      });
+    })();
+
+    // hero 3D stage — dual-figure parallax + depth
+    const stage = document.querySelector('.hero-stage');
+    const fL = document.querySelector('.left-fig');
+    const fR = document.querySelector('.right-fig');
+    const headline = document.querySelector('.hero-headline-bg');
+    const grid = document.querySelector('.hero-grid');
+    const particlesContainer = document.getElementById('heroParticles');
+    if (stage && fL && fR) {
+      stage.addEventListener('mousemove', (e) => {
+        const r = stage.getBoundingClientRect();
+        const dx = (e.clientX - r.left - r.width / 2) / (r.width / 2);
+        const dy = (e.clientY - r.top - r.height / 2) / (r.height / 2);
+        // foreground figures: strong tilt, right one closer
+        const ry = dx * 22, rx = -dy * 13;
+        fL.style.transform = `rotateY(${ry}deg) rotateX(${rx}deg) translateX(${-dx * 12}px) translateZ(20px)`;
+        fR.style.transform = `rotateY(${ry}deg) rotateX(${rx}deg) translateX(${-dx * 12}px) translateZ(50px)`;
+        // background headline moves opposite for depth
+        if (headline) headline.style.transform = `translate(calc(-50% + ${dx * -30}px), calc(-50% + ${dy * -20}px))`;
+        // grid midground shifts most
+        if (grid) grid.style.transform = `perspective(1000px) rotateX(62deg) translateY(-8vh) scale(1.5) translate3d(${dx * 70}px, ${dy * 44}px, 0)`;
+      });
+      stage.addEventListener('mouseleave', () => {
+        fL.style.transform = ''; fR.style.transform = '';
+        if (headline) headline.style.transform = '';
+        if (grid) grid.style.transform = '';
+      });
+    }
+// 生成钢琴键盘（4 组 × 7 白键，黑键在 C-D / D-E / F-G / G-A / A-B）
+    const piano = document.getElementById('piano');
+    const BLACK = [0, 1, 3, 4, 5];
+    for (let g = 0; g < 4; g++) {
+      for (let i = 0; i < 7; i++) {
+        const wk = document.createElement('div');
+        wk.className = 'wk';
+        if (BLACK.includes(i)) {
+          const bk = document.createElement('div');
+          bk.className = 'bk';
+          wk.appendChild(bk);
+        }
+        piano.appendChild(wk);
+      }
+    }
+
+    // 磁吸
+    const magnet = document.querySelector('.magnet');
+    magnet.addEventListener('mousemove', (e) => {
+      const r = magnet.getBoundingClientRect();
+      const dx = (e.clientX - r.left - r.width / 2) / (r.width / 2);
+      const dy = (e.clientY - r.top - r.height / 2) / (r.height / 2);
+      magnet.style.transform = `translate3d(${dx * 14}px, ${dy * 10}px, 0)`;
+    });
+    magnet.addEventListener('mouseleave', () => { magnet.style.transform = ''; });
+
+
+    // floating dust particles
+    if (particlesContainer) {
+      for (let i = 0; i < 26; i++) {
+        const p = document.createElement('div');
+        p.className = 'hero-particle';
+        const size = Math.random() * 4 + 2;
+        p.style.width = size + 'px';
+        p.style.height = size + 'px';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.top = Math.random() * 100 + '%';
+        p.style.opacity = (Math.random() * 0.5 + 0.15).toFixed(2);
+        p.style.animation = `floaty ${4 + Math.random() * 6}s ease-in-out infinite`;
+        p.style.animationDelay = `${Math.random() * 5}s`;
+        particlesContainer.appendChild(p);
+      }
+    }
+
+    // featured DimHand floating window — mouse parallax tilt
+    const fstage = document.querySelector('.featured-stage');
+    const fwin = document.getElementById('dimBrowser');
+    if (fstage && fwin) {
+      fstage.addEventListener('mousemove', (e) => {
+        const r = fstage.getBoundingClientRect();
+        const dx = (e.clientX - r.left - r.width / 2) / (r.width / 2);
+        const dy = (e.clientY - r.top - r.height / 2) / (r.height / 2);
+        fwin.style.transform = `rotateY(${dx * 8}deg) rotateX(${-dy * 6}deg)`;
+      });
+      fstage.addEventListener('mouseleave', () => { fwin.style.transform = ''; });
+    }
+
+    // char-by-char reveal on scroll for About paragraph
+    const reveal = document.getElementById('reveal');
+    const text = reveal.getAttribute(root.classList.contains('lang-zh') ? 'data-zh' : 'data-en');
+    reveal.textContent = '';
+    [...text].forEach(ch => {
+      const s = document.createElement('span');
+      s.className = 'reveal-char'; s.style.opacity = .2; s.textContent = ch;
+      reveal.appendChild(s);
+    });
+    const rIO = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const chars = reveal.querySelectorAll('.reveal-char');
+          chars.forEach((c, i) => { setTimeout(() => c.style.opacity = 1, i * 12); });
+        }
+      });
+    }, { threshold: 0.4 });
+    rIO.observe(reveal);
+
+    // 自定义光标跟随（加大版：基础 48px / 悬停 60px；单点门控确保只有一种光标）
+    const cursorDotEl = document.querySelector('.custom-cursor');
+    if (cursorDotEl) {
+      const hasMouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (hasMouse) document.documentElement.classList.add('cursor-on');
+      // 1:1 实时跟随，无缓动拖影，保证灵敏
+      document.addEventListener('mousemove', (e) => {
+        cursorDotEl.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+      });
+      document.addEventListener('mouseover', (e) => {
+        cursorDotEl.classList.toggle('hovering', !!(e.target.closest && e.target.closest('a,button')));
+      });
+    }
+
+    // 作品跑马灯 — 填充图池（双行反向无缝滚动）
+    const mqImgs = [
+      { src:"screenshots/lingji/lingji-workbench.jpg",           title:"灵记 · 工作台",       cat:"知识管理", color:"#7FB2FF" },
+      { src:"screenshots/dimhand/dimhand-teaser.png",            title:"DimHand · Dynamic Low-Light Hand Pose Benchmark",           cat:"代表研究", color:"#FF4D9E", dark:true },
+      { src:"screenshots/lingji/lingji-anniversary-gifts.jpg",   title:"灵记 · 周年礼遇",     cat:"知识管理", color:"#7FB2FF" },
+      { src:"screenshots/icxr/icxr-teaser.jpg",                  title:"ICXR 2025 · Calibration-free In-Cabin Gesture Interaction", cat:"代表研究", color:"#3D6FF2", paper:true },
+      { src:"screenshots/lingzhi/lingzhi-login.png",             title:"灵职 · 登录",         cat:"求职 AI",  color:"#6FE3D2" },
+      { src:"screenshots/dimhand/dimhand-setup.png",             title:"DimHand · Multi-view Adjustable Illumination Capture",      cat:"代表研究", color:"#FF4D9E", dark:true },
+      { src:"screenshots/lingji/lingji-recommendations.png",     title:"灵记 · 智能推荐",     cat:"知识管理", color:"#7FB2FF" },
+      { src:"screenshots/icxr/icxr-method.jpg",                  title:"ICXR 2025 · Guidance-Driven Fusion & Hypothesis-Driven Alignment", cat:"代表研究", color:"#3D6FF2", paper:true },
+      { src:"screenshots/wrcb/wrcb-workbench.png",               title:"WRCB · 工作台",       cat:"企业流程", color:"#C9A8FF" },
+      { src:"screenshots/dimhand/dimhand-method.png",            title:"DimHand · Residual Enhancement & Vector Quantization",      cat:"代表研究", color:"#FF4D9E", dark:true },
+      { src:"screenshots/lingji/lingji-ai-news.jpg",             title:"灵记 · AI 资讯",      cat:"知识管理", color:"#7FB2FF" },
+      { src:"screenshots/lingzhi/lingzhi-resume-knowledge.png",  title:"灵职 · 简历知识库",   cat:"求职 AI",  color:"#6FE3D2" },
+      { src:"screenshots/clinical-hand/clinical-mini-program.jpg",title:"临床手 · 小程序",    cat:"医疗 AI",  color:"#8EF0B0" },
+      { src:"screenshots/lingzhi/lingzhi-smart-resume.png",      title:"灵职 · 智能简历",     cat:"求职 AI",  color:"#6FE3D2" },
+      { src:"screenshots/wrcb/wrcb-regulatory.png",              title:"WRCB · 合规监管",     cat:"企业流程", color:"#C9A8FF" },
+      { src:"screenshots/lingzhi/lingzhi-job-match.jpg",         title:"灵职 · 职位匹配",     cat:"求职 AI",  color:"#6FE3D2" },
+      { src:"screenshots/wrcb/wrcb-contract-diff.png",           title:"WRCB · 合同比对",     cat:"企业流程", color:"#C9A8FF" },
+      { src:"screenshots/clinical-hand/clinical-web-report.jpg", title:"临床手 · 网页报告",   cat:"医疗 AI",  color:"#8EF0B0" },
+      { src:"screenshots/wrcb/wrcb-vendor-ledger.png",           title:"WRCB · 供应商台账",   cat:"企业流程", color:"#C9A8FF" },
+      { src:"screenshots/wrcb/wrcb-office-assist.png",           title:"WRCB · 办公助手",     cat:"企业流程", color:"#C9A8FF" }
+    ];
+    (function fillMarquee(){
+      const left = document.getElementById('mqLeft');
+      const right = document.getElementById('mqRight');
+      if (!left || !right) return;
+      const item = (it) => `<div class="marquee-item${it.paper ? ' mq-item--paper' : ''}${it.dark ? ' mq-item--dark' : ''}"><img loading="lazy" src="${it.src}" alt="${it.title}"><div class="mq-cap"><span class="mq-cat" style="background:${it.color}">${it.cat}</span><span class="mq-title">${it.title}</span></div></div>`;
+      const pool = mqImgs.map(item).join('');
+      const poolR = mqImgs.slice().reverse().map(item).join('');
+      // duplicate once so translateX(-50%) loops seamlessly
+      left.innerHTML = pool + pool;
+      right.innerHTML = poolR + poolR;
+    })();
+
+    // 顶部导航栏：滚动毛玻璃 + 当前区块高亮
+    (function navEnhance(){
+      const nav = document.getElementById('siteNav');
+      if(!nav) return;
+      const links = [...nav.querySelectorAll('a[href^="#"]')];
+      const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+      const ids = ['hero','about','research','publications','showcase','projects','contact'];
+      const sections = ids.map(id => document.getElementById(id)).filter(Boolean);
+      const spy = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if(e.isIntersecting){
+            const id = '#' + e.target.id;
+            links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === id));
+          }
+        });
+      }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+      sections.forEach(s => spy.observe(s));
+    })();
+
+    // WeChat ID copy-to-clipboard
+    const wxBtn = document.getElementById('wxCopy');
+    if (wxBtn) {
+      wxBtn.addEventListener('click', async () => {
+        const hint = wxBtn.querySelector('.copy-hint');
+        try {
+          await navigator.clipboard.writeText(wxBtn.dataset.wx);
+          if (hint) { const old = hint.textContent; hint.textContent = '已复制 ✓'; setTimeout(() => hint.textContent = old, 1500); }
+        } catch (e) {
+          if (hint) { const old = hint.textContent; hint.textContent = wxBtn.dataset.wx; setTimeout(() => hint.textContent = old, 1500); }
+        }
+      });
+    }
+
+    // Footer: click to reveal contact info
+    const revealBtn = document.getElementById('revealContact');
+    const revealPanel = document.getElementById('contactReveal');
+    if (revealBtn && revealPanel) {
+      revealBtn.addEventListener('click', () => {
+        const open = revealPanel.classList.toggle('open');
+        revealBtn.classList.toggle('open', open);
+        revealBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        const lbl = revealBtn.querySelector('.rb-label');
+        if (lbl) lbl.textContent = open
+          ? (root.classList.contains('lang-zh') ? '收起' : 'Hide')
+          : 'Pick Me!';
+      });
+    }
+
+    // LingJi Bilibili video: lazy-load (and autoplay when allowed) only when scrolled into view
+    (function lazyLingji() {
+      const lingjiPanel = document.querySelector('.demo-panel:not(.demo-panel--cover)');
+      if (!lingjiPanel) return;
+      const iframe = lingjiPanel.querySelector('iframe[data-src]');
+      if (!iframe) return;
+      const loader = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting && !iframe.getAttribute('src')) {
+            iframe.src = iframe.dataset.src;
+            loader.disconnect();
+          }
+        });
+      }, { rootMargin: '80px 0px', threshold: 0.15 });
+      loader.observe(lingjiPanel);
+    })();
+
+    // Demo reel: click DimHand cover to reveal & play the YouTube video
+    document.querySelectorAll('.demo-panel--cover .demo-cover').forEach(function (cover) {
+      cover.addEventListener('click', function () {
+        const panel = cover.closest('.demo-panel');
+        const media = panel.querySelector('.demo-media');
+        const iframe = media.querySelector('iframe');
+        if (iframe && iframe.dataset.src && !iframe.getAttribute('src')) { iframe.src = iframe.dataset.src; }
+        cover.style.display = 'none';
+        media.hidden = false;
+      });
+    });
+
+  </script>
+</body>
+</html>
