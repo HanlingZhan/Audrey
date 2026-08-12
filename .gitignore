@@ -15,6 +15,10 @@
 !screenshots/
 !screenshots/**
 
+# Ignore temporary blur variants generated during image edits
+screenshots/lingzhi/lingzhi-resume-knowledge-*.png
+lingzhi-resume-knowledge-*.png
+
 # Never ship local tooling / caches / private artifacts
 .workbuddy/
 gen3d/
