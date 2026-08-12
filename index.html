@@ -391,20 +391,44 @@
     .research-tag:hover { background: rgba(61,111,242,.10); border-color: rgba(61,111,242,.55); color: #2350d6; transform: translateY(-1px); }
     .research-tag[href]:hover { background: rgba(61,111,242,.14); border-color: rgba(61,111,242,.65); color: #1a45c0; transform: translateY(-1px) scale(1.03); }
     /* Scroll-reveal expand for Research items — enhancement ONLY.
-       Without JS (.js absent) items are fully visible. With JS, description+tags
-       start collapsed and unfold when scrolled into view. No flash-out risk. */
+       Without JS (.js absent) everything is fully visible. With JS, each item
+       unfolds its title -> description -> tags in a staggered "layered" cascade
+       EVERY time the section scrolls into view (toggled, not one-shot). No flash-out risk. */
+    .reveal.js .research-item .research-num,
+    .reveal.js .research-item .research-title {
+      opacity: .001; transform: translateY(26px);
+      transition: opacity .6s ease, transform .65s cubic-bezier(.22,1,.36,1);
+    }
     .reveal.js .research-item .research-desc,
     .reveal.js .research-item .research-tags {
-      max-height: 0; opacity: 0; overflow: hidden; transform: translateY(10px);
+      max-height: 0; opacity: 0; overflow: hidden; transform: translateY(14px);
       transition: max-height .55s cubic-bezier(.22,1,.36,1), opacity .5s ease, transform .55s cubic-bezier(.22,1,.36,1), margin-top .55s ease;
     }
     .reveal.js .research-item .research-tags { margin-top: 0; }
+    /* open state */
+    .reveal.js .research-item.open .research-num,
+    .reveal.js .research-item.open .research-title { opacity: 1; transform: none; }
     .reveal.js .research-item.open .research-desc,
-    .reveal.js .research-item.open .research-tags { max-height: 260px; opacity: 1; transform: none; }
+    .reveal.js .research-item.open .research-tags { max-height: 320px; opacity: 1; transform: none; }
     .reveal.js .research-item.open .research-tags { margin-top: 12px; }
+    /* layered stagger: 01 -> 02 -> 03, title first then desc/tags */
+    .reveal.js .research-item.open:nth-child(1) .research-num,
+    .reveal.js .research-item.open:nth-child(1) .research-title { transition-delay: 0s; }
+    .reveal.js .research-item.open:nth-child(1) .research-desc,
+    .reveal.js .research-item.open:nth-child(1) .research-tags { transition-delay: .15s; }
+    .reveal.js .research-item.open:nth-child(2) .research-num,
+    .reveal.js .research-item.open:nth-child(2) .research-title { transition-delay: .12s; }
+    .reveal.js .research-item.open:nth-child(2) .research-desc,
+    .reveal.js .research-item.open:nth-child(2) .research-tags { transition-delay: .27s; }
+    .reveal.js .research-item.open:nth-child(3) .research-num,
+    .reveal.js .research-item.open:nth-child(3) .research-title { transition-delay: .24s; }
+    .reveal.js .research-item.open:nth-child(3) .research-desc,
+    .reveal.js .research-item.open:nth-child(3) .research-tags { transition-delay: .39s; }
     @media (prefers-reduced-motion: reduce) {
+      .reveal.js .research-item .research-num,
+      .reveal.js .research-item .research-title,
       .reveal.js .research-item .research-desc,
-      .reveal.js .research-item .research-tags { max-height: none; opacity: 1; transform: none; margin-top: 0; }
+      .reveal.js .research-item .research-tags { max-height: none; opacity: 1; transform: none; margin-top: 0; transition: none; }
       .reveal.js .research-item.open .research-tags { margin-top: 12px; }
     }
 </style>
@@ -780,7 +804,6 @@
 
       <div id="contactReveal" class="contact-reveal">
         <a href="mailto:hanlingzhan@163.com" class="contact-btn">📧 hanlingzhan@163.com</a>
-        <button id="wxCopy" class="contact-btn wx" data-wx="Blessed_Cnc" type="button">💬 WeChat · Blessed_Cnc<span class="copy-hint">点击复制</span></button>
       </div>
 
       <div class="footer-base">
@@ -807,21 +830,26 @@
     });
     applyLang();
 
-    // Research items: unfold description+tags when scrolled into view.
-    // Robust: only collapses when JS is ready; if JS/observer fails, content stays visible.
+    // Research items: layered unfold (title -> desc/tags) that re-triggers
+    // EVERY time the section scrolls into view. Enhancement-only: if JS or
+    // IntersectionObserver is unavailable, the .js class is never added, so
+    // all content stays visible.
     (function initResearchReveal() {
-      const wrap = document.querySelector('#research .reveal');
+      const section = document.getElementById('research');
+      const wrap = section && section.querySelector('.reveal');
       if (!wrap || !('IntersectionObserver' in window)) return;
       document.documentElement.classList.add('js'); // enable collapse CSS only now
       const items = wrap.querySelectorAll('.research-item');
       const io = new IntersectionObserver((entries) => {
-        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('open'); io.unobserve(e.target); } });
-      }, { threshold: 0.35 });
-      items.forEach(it => io.observe(it));
-      // Safety: open anything already on screen after load (defends against layout shift)
-      window.addEventListener('load', () => {
-        items.forEach(it => { if (it.getBoundingClientRect().top < window.innerHeight) it.classList.add('open'); });
-      });
+        entries.forEach(e => {
+          items.forEach(it => it.classList.toggle('open', e.isIntersecting));
+        });
+      }, { threshold: 0, rootMargin: '0px 0px -12% 0px' });
+      io.observe(section);
+      // Safety: if the section is already on screen at load, open it.
+      if (section.getBoundingClientRect().top < window.innerHeight * 0.9) {
+        items.forEach(it => it.classList.add('open'));
+      }
     })();
 
     // hero 3D stage — dual-figure parallax + depth
@@ -996,20 +1024,6 @@
       }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
       sections.forEach(s => spy.observe(s));
     })();
-
-    // WeChat ID copy-to-clipboard
-    const wxBtn = document.getElementById('wxCopy');
-    if (wxBtn) {
-      wxBtn.addEventListener('click', async () => {
-        const hint = wxBtn.querySelector('.copy-hint');
-        try {
-          await navigator.clipboard.writeText(wxBtn.dataset.wx);
-          if (hint) { const old = hint.textContent; hint.textContent = '已复制 ✓'; setTimeout(() => hint.textContent = old, 1500); }
-        } catch (e) {
-          if (hint) { const old = hint.textContent; hint.textContent = wxBtn.dataset.wx; setTimeout(() => hint.textContent = old, 1500); }
-        }
-      });
-    }
 
     // Footer: click to reveal contact info
     const revealBtn = document.getElementById('revealContact');

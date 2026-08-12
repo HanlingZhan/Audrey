@@ -5,7 +5,11 @@
 # Allow the site core
 !index.html
 !.gitignore
-!CNAME
+
+# Allow the 3D avatar renders the page actually displays (root level)
+!audrey-3d-skate-scene.png
+!audrey-3d-cello-seated.png
+!audrey-3d-playful-cutout.png
 
 # Allow the screenshot assets folder
 !screenshots/
