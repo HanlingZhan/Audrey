@@ -127,15 +127,12 @@
       background: radial-gradient(circle, rgba(61,111,242,.16), transparent 70%); filter: blur(90px); pointer-events: none; z-index: 0; }
     /* ===== Vibe-coded Creations: LingJi promo video ===== */
     /* ===== Showcase: focus reel (hover to enlarge) ===== */
-    .demo-reel { display: flex; gap: 16px; max-width: 1320px; margin: 56px auto 0; min-height: clamp(300px, 44vw, 480px);
-      padding: 28px 0; box-sizing: content-box; perspective: 1600px; }
-    .demo-panel { position: relative; flex: 1 1 0; min-width: 0; border-radius: 22px; overflow: hidden; cursor: pointer;
+    .demo-reel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 1320px; margin: 56px auto 0; }
+    .demo-panel { position: relative; height: clamp(240px, 30vw, 360px); border-radius: 22px; overflow: hidden; cursor: pointer;
       border: 1px solid rgba(255,255,255,.16); background: #000;
-      transform: translateZ(-14px) scale(.985) rotateY(0deg); opacity: 1; transform-style: preserve-3d;
-      transition: transform .55s cubic-bezier(.22,1,.36,1), opacity .4s ease, box-shadow .45s ease, border-color .4s ease;
+      transition: transform .45s cubic-bezier(.22,1,.36,1), box-shadow .45s ease, border-color .4s ease;
       box-shadow: 0 20px 60px rgba(0,0,0,.45); }
-    .demo-panel:nth-child(even) { transform: translateZ(-14px) scale(.985) rotateY(0deg); }
-    .demo-panel:hover { transform: translateZ(55px) scale(1.05) rotateY(0); opacity: 1; z-index: 5;
+    .demo-panel:hover { transform: translateY(-10px) scale(1.02); z-index: 5;
       border-color: rgba(61,111,242,.6); box-shadow: 0 40px 110px rgba(61,111,242,.35); }
     .demo-media, .demo-cover { position: absolute; inset: 0; width: 100%; height: 100%; }
     .demo-media iframe { width: 100%; height: 100%; border: 0; display: block; }
@@ -157,8 +154,8 @@
       background: linear-gradient(to top, rgba(8,9,16,.88), rgba(8,9,16,.2) 70%, transparent); pointer-events: none; }
     .demo-cap { color: #EAF1FF; font-size: clamp(.85rem,1.6vw,1.05rem); font-weight: 600; letter-spacing: .02em; }
     .demo-tag { display: inline-block; margin-bottom: 6px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #9db8ff; font-weight: 700; }
-    @media (max-width: 720px) { .demo-reel { flex-direction: column; height: auto; gap: 18px; perspective: none; }
-      .demo-panel { height: clamp(220px, 60vw, 300px); transform: none; opacity: 1; } .demo-panel:nth-child(even) { transform: none; } .demo-panel:hover { transform: none; } }
+    @media (max-width: 720px) { .demo-reel { grid-template-columns: 1fr; gap: 18px; }
+      .demo-panel { height: clamp(220px, 60vw, 300px); } .demo-panel:hover { transform: translateY(-6px) scale(1.01); } }
     /* ===== Publications: left image + right info ===== */
     .pub-list { max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 1.25rem; }
     .pub-card { display: flex; gap: 1.25rem; align-items: stretch; border: 1px solid rgba(255,255,255,.10); border-radius: 22px;
@@ -586,7 +583,7 @@
             <h3 class="research-title" data-zh="探索发现" data-en="Exploration &amp; Discovery">探索发现</h3>
             <p class="research-desc" data-zh="把研究落进能用的产品，vibecoding 一些实用小程序。" data-en="Turning research into usable products — vibe-coding handy little apps.">把研究落进能用的产品，vibecoding 一些实用小程序。</p>
             <div class="research-tags flex flex-wrap gap-3 mt-3">
-              <a href="#projects" class="research-tag" data-zh="🖥️ 灵职 · 求职简历平台 ↗" data-en="🖥️ LingZhi · Career ↗">🖥️ 灵职 · 求职简历平台 ↗</a>
+              <a href="#projects" class="research-tag" data-zh="🖥️ 灵职 · AI 求职助手 ↗" data-en="🖥️ LingZhi · AI Career Assistant ↗">🖥️ 灵职 · AI 求职助手 ↗</a>
               <a href="#projects" class="research-tag" data-zh="🖥️ 灵记 · 笔记工作台 ↗" data-en="🖥️ LingJi · Workbench ↗">🖥️ 灵记 · 笔记工作台 ↗</a>
               <a href="#projects" class="research-tag" data-zh="🖥️ WRCB · 外包管理 ↗" data-en="🖥️ WRCB · Vendor Mgmt ↗">🖥️ WRCB · 外包管理 ↗</a>
             </div>
@@ -691,11 +688,21 @@
         <!-- LingJi -->
         <div class="demo-panel">
           <div class="demo-media">
-            <iframe data-src="https://player.bilibili.com/player.html?isOutside=true&amp;aid=117074433154738&amp;bvid=BV13gui6yEMH&amp;cid=40796555111&amp;p=1&amp;autoplay=1" loading="lazy" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" allow="autoplay; encrypted-media; fullscreen; picture-in-picture"></iframe>
+            <iframe data-src="https://player.bilibili.com/player.html?isOutside=true&amp;aid=117074433154738&amp;bvid=BV13gui6yEMH&amp;cid=40796555111&amp;p=1" loading="lazy" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" allow="autoplay; encrypted-media; fullscreen; picture-in-picture"></iframe>
           </div>
           <div class="demo-meta">
             <span class="demo-tag" data-zh="All-in-One Workbench" data-en="All-in-One Workbench">All-in-One Workbench</span>
             <div class="demo-cap" data-zh="灵记 · 你的科研与生活中枢 | LingJi All-in-One Workbench" data-en="灵记 · 你的科研与生活中枢 | LingJi All-in-One Workbench">灵记 · 你的科研与生活中枢 | LingJi All-in-One Workbench</div>
+          </div>
+        </div>
+        <!-- LingZhi -->
+        <div class="demo-panel">
+          <div class="demo-media">
+            <iframe data-src="https://player.bilibili.com/player.html?isOutside=true&amp;aid=117087250946269&amp;bvid=BV1oNgW6pEpm&amp;cid=40870808943&amp;p=1" loading="lazy" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" allow="autoplay; encrypted-media; fullscreen; picture-in-picture"></iframe>
+          </div>
+          <div class="demo-meta">
+            <span class="demo-tag" data-zh="AI 求职助手" data-en="AI 求职助手">AI 求职助手</span>
+            <div class="demo-cap" data-zh="灵职 · AI 求职助手｜一键解析、智能简历、模拟面试，全流程搞定" data-en="灵职 · AI 求职助手｜一键解析、智能简历、模拟面试，全流程搞定">灵职 · AI 求职助手｜一键解析、智能简历、模拟面试，全流程搞定</div>
           </div>
         </div>
         <!-- DimHand -->
@@ -758,9 +765,9 @@
           <img class="vc-thumb" loading="lazy" src="screenshots/lingzhi/lingzhi-smart-resume.png" alt="灵职 LingZhi 智能简历"/>
           <div class="vc-body">
             <span class="vc-cat" style="background:#2ecc71">求职 AI · Job AI</span>
-            <h3 class="vc-name">灵职 LingZhi</h3>
-            <p class="vc-desc" data-zh="简历知识库 + 智能简历 + 岗位匹配，把求职这件麻烦事自动化。"
-               data-en="Resume knowledge base, smart resumes and job matching — automating the job hunt.">简历知识库 + 智能简历 + 岗位匹配，把求职这件麻烦事自动化。</p>
+            <h3 class="vc-name">灵职 · AI 求职助手</h3>
+            <p class="vc-desc" data-zh="一键解析、智能简历、模拟面试，求职全流程搞定。"
+               data-en="One-click parse, smart resumes, mock interviews — the whole job hunt covered.">一键解析、智能简历、模拟面试，求职全流程搞定。</p>
             <a class="vc-link" href="#contact" data-zh="欢迎咨询" data-en="Get in touch">Get in touch</a>
           </div>
         </div>
@@ -1041,21 +1048,22 @@
       });
     }
 
-    // LingJi Bilibili video: lazy-load (and autoplay when allowed) only when scrolled into view
-    (function lazyLingji() {
-      const lingjiPanel = document.querySelector('.demo-panel:not(.demo-panel--cover)');
-      if (!lingjiPanel) return;
-      const iframe = lingjiPanel.querySelector('iframe[data-src]');
-      if (!iframe) return;
-      const loader = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting && !iframe.getAttribute('src')) {
-            iframe.src = iframe.dataset.src;
-            loader.disconnect();
-          }
-        });
-      }, { rootMargin: '80px 0px', threshold: 0.15 });
-      loader.observe(lingjiPanel);
+    // Demo videos (Bilibili, non-cover panels): lazy-load only when scrolled into view
+    (function lazyDemoVideos() {
+      const panels = document.querySelectorAll('.demo-panel:not(.demo-panel--cover)');
+      panels.forEach(function (panel) {
+        const iframe = panel.querySelector('iframe[data-src]');
+        if (!iframe) return;
+        const loader = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting && !iframe.getAttribute('src')) {
+              iframe.src = iframe.dataset.src;
+              loader.disconnect();
+            }
+          });
+        }, { rootMargin: '80px 0px', threshold: 0.15 });
+        loader.observe(panel);
+      });
     })();
 
     // Demo reel: click DimHand cover to reveal & play the YouTube video
