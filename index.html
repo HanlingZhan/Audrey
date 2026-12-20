@@ -171,6 +171,9 @@
     .pub-title:hover { color: #6f93ff; }
     .pub-authors { margin-top: .5rem; font-size: .9rem; color: rgba(215,226,234,.68); line-height: 1.5; }
     .pub-venue { margin-top: .35rem; font-size: .82rem; color: rgba(215,226,234,.5); line-height: 1.5; }
+    .pub-authors sup { color: #6f93ff; font-weight: 700; }
+    .pub-legend { max-width: 1100px; margin: -1.5rem auto 1.75rem; padding-left: .25rem; font-size: .78rem; color: rgba(215,226,234,.5); }
+    .pub-legend sup { color: #6f93ff; font-weight: 700; }
     .pub-actions { margin-top: .9rem; display: flex; flex-wrap: wrap; gap: .5rem; }
     .pub-actions a { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 6px 14px; border-radius: 99px;
       border: 1px solid rgba(111,147,255,.45); color: #9db8ff; transition: all .2s ease; text-decoration: none; }
@@ -617,6 +620,7 @@
         <a href="https://scholar.google.com/citations?user=vvJ61usAAAAJ&hl=en&oi=sra" target="_blank" rel="noopener"
            class="rounded-full px-8 py-3 text-sm uppercase tracking-widest border-2 border-mist text-mist hover:bg-mist/10 transition" data-zh="Google Scholar" data-en="Google Scholar">Google Scholar</a>
       </div>
+      <p class="pub-legend" data-zh="<sup>†</sup> 共同第一作者　<sup>‡</sup> 通讯作者" data-en="<sup>†</sup> Equal contribution　<sup>‡</sup> Corresponding author"><sup>†</sup> Equal contribution　<sup>‡</sup> Corresponding author</p>
       <div class="pub-list">
         <!-- Ego2Sim2Dex: under review at RSS 2027 (anonymous — author identity withheld) -->
         <article class="pub-card fade">
@@ -629,7 +633,7 @@
                data-zh="Ego2Sim2Dex: Agentic Real-to-Sim-to-Real Dexterous Manipulation from Egocentric Video"
                data-en="Ego2Sim2Dex: Agentic Real-to-Sim-to-Real Dexterous Manipulation from Egocentric Video">Ego2Sim2Dex: Agentic Real-to-Sim-to-Real Dexterous Manipulation from Egocentric Video</span>
             <p class="pub-authors">Xiangwei Jiang<sup>†</sup>, <strong>Hanling Zhan</strong><sup>†</sup>, Ziheng Wang, Liangliang, Xiao Cao, Yucheng Huang, Zihan Yang, Wen Li, Yao Mu<sup>‡</sup></p>
-            <p class="pub-venue">Under review at Robotics: Science and Systems 2027 · <sup>†</sup> Equal contribution · <sup>‡</sup> Corresponding author</p>
+            <p class="pub-venue">Under review at Robotics: Science and Systems 2027</p>
           </div>
         </article>
 
@@ -644,7 +648,7 @@
                class="pub-title transition-colors"
                data-zh="DimHand: A Large-Scale Benchmark for Hand Pose Estimation under Dynamic Low-Light Conditions"
                data-en="DimHand: A Large-Scale Benchmark for Hand Pose Estimation under Dynamic Low-Light Conditions">DimHand: A Large-Scale Benchmark for Hand Pose Estimation under Dynamic Low-Light Conditions</a>
-            <p class="pub-authors"><strong>Hanling Zhan</strong>, Pengfei Ren, Haoyang Zhang, Xinyi Wang, Liang Xie, Erwei Yin</p>
+            <p class="pub-authors"><strong>Hanling Zhan</strong>, Pengfei Ren<sup>‡</sup>, Haoyang Zhang<sup>‡</sup>, Xinyi Wang, Liang Xie, Erwei Yin</p>
             <p class="pub-venue">Proceedings of the 34th ACM International Conference on Multimedia · pp. 14090–14099</p>
             <div class="pub-actions">
               <a href="https://dl.acm.org/doi/epdf/10.1145/3767308.3835262" target="_blank" rel="noopener">PDF ↗</a>
@@ -664,7 +668,7 @@
                class="pub-title transition-colors"
                data-zh="MGDHand: Multi-Granularity Prior-to-Inertial Distillation Framework for Sequential 3D Hand Pose Estimation from Sparse IMUs"
                data-en="MGDHand: Multi-Granularity Prior-to-Inertial Distillation Framework for Sequential 3D Hand Pose Estimation from Sparse IMUs">MGDHand: Multi-Granularity Prior-to-Inertial Distillation Framework for Sequential 3D Hand Pose Estimation from Sparse IMUs</a>
-            <p class="pub-authors">Xinyi Wang, Pengfei Ren, Haoyang Zhang, <strong>Hanling Zhan</strong>, Yingxi Li, Liang Xie, Yue Gao, Erwei Yin</p>
+            <p class="pub-authors">Xinyi Wang, Pengfei Ren<sup>‡</sup>, Haoyang Zhang<sup>‡</sup>, <strong>Hanling Zhan</strong>, Yingxi Li, Liang Xie, Yue Gao, Erwei Yin</p>
             <p class="pub-venue">Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition · pp. 13996–14005</p>
             <div class="pub-actions">
               <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Wang_MGDHand_Multi-Granularity_Prior-to-Inertial_Distillation_Framework_for_Sequential_3D_Hand_Pose_CVPR_2026_paper.html" target="_blank" rel="noopener">PDF ↗</a>
@@ -683,7 +687,7 @@
                class="pub-title transition-colors"
                data-zh="Calibration-Free Multi-view 3D Hand Pose Estimation for XR Cockpit Interactions"
                data-en="Calibration-Free Multi-view 3D Hand Pose Estimation for XR Cockpit Interactions">Calibration-Free Multi-view 3D Hand Pose Estimation for XR Cockpit Interactions</a>
-            <p class="pub-authors"><strong>Hanling Zhan</strong>, Xiaolong Liu, Baojun Chen, Meng Gai, Jun Cao, Liang Xie, Haoyang Zhang, Erwei Yin</p>
+            <p class="pub-authors"><strong>Hanling Zhan</strong>, Xiaolong Liu, Baojun Chen, Meng Gai, Jun Cao, Liang Xie, Haoyang Zhang<sup>‡</sup>, Erwei Yin</p>
             <p class="pub-venue">LNCS 16428, pp. 133–150 · Springer</p>
             <div class="pub-actions">
               <a href="https://doi.org/10.1007/978-981-95-7195-6_8" target="_blank" rel="noopener">DOI ↗</a>
