@@ -5,10 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E🙋🏻‍♀️%3C/text%3E%3C/svg%3E" />
   <title>Audrey Zhan 涵灵00</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;700;900&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+  <script src="tw.js"></script>
+  <style>
+    @font-face{font-family:Kanit;font-weight:300;src:url(kanit300.woff2)}
+    @font-face{font-family:Kanit;font-weight:400;src:url(kanit400.woff2)}
+    @font-face{font-family:Kanit;font-weight:500;src:url(kanit500.woff2)}
+    @font-face{font-family:Kanit;font-weight:700;src:url(kanit700.woff2)}
+    @font-face{font-family:Kanit;font-weight:900;src:url(kanit.woff2)}
+  </style>
   <script>
     tailwind.config = {
       theme: {
@@ -433,6 +437,7 @@
       .reveal.js .research-item.open .research-tags { margin-top: 12px; }
     }
 </style>
+  <link rel="stylesheet" href="portrait.css">
 </head>
 <body class="font-sans text-mist">
   <div id="root">
@@ -468,7 +473,7 @@
       </div>
 
       <!-- 两侧：艺术字 + 小头像 -->
-      <div class="side-tag left-[3%] sm:left-[5%] md:left-[7%] top-[26%] sm:top-[24%]">
+      <div class="side-tag tech-portrait left-[3%] sm:left-[5%] md:left-[7%] top-[26%] sm:top-[24%]">
         <div class="side-avatar"><img src="audrey-3d-skate-scene.png" alt="技术面 — 滑板人物" loading="lazy" /></div>
         <span class="side-art">TECH</span>
       </div>
@@ -507,7 +512,6 @@
 
     <!-- MARQUEE — 作品滚动跑马灯 -->
     <section class="marquee-section">
-      <p class="marquee-label" data-zh="我做的产品 · 知识管理 / 求职 AI / 企业流程 / 医疗 AI" data-en="Products I built · Knowledge / Job AI / Workflow / Medical AI">我做的产品 · 知识管理 / 求职 AI / 企业流程 / 医疗 AI</p>
       <div class="marquee-view">
         <div class="marquee-row left" id="mqLeft"></div>
         <div class="marquee-row right" id="mqRight"></div>
@@ -923,17 +927,6 @@
       }
     }
 
-    // 磁吸
-    const magnet = document.querySelector('.magnet');
-    magnet.addEventListener('mousemove', (e) => {
-      const r = magnet.getBoundingClientRect();
-      const dx = (e.clientX - r.left - r.width / 2) / (r.width / 2);
-      const dy = (e.clientY - r.top - r.height / 2) / (r.height / 2);
-      magnet.style.transform = `translate3d(${dx * 14}px, ${dy * 10}px, 0)`;
-    });
-    magnet.addEventListener('mouseleave', () => { magnet.style.transform = ''; });
-
-
     // floating dust particles
     if (particlesContainer) {
       for (let i = 0; i < 26; i++) {
@@ -1100,9 +1093,19 @@
 
   </script>
 
-  <!-- Visitor analytics (GoatCounter — cookieless, privacy-friendly) -->
-  <script data-goatcounter="https://hanling.goatcounter.com/count"
-          async src="//gc.zgo.at/count.js"></script>
+  <script src="gaze.js"></script>
+  <script src="gestures.js"></script>
+  <script src="portraits.js"></script>
 
+  <!-- Keep visit counting on the published site only. -->
+  <script>
+    if (location.protocol === 'https:' || location.protocol === 'http:') {
+      const counter = document.createElement('script');
+      counter.dataset.goatcounter = 'https://hanling.goatcounter.com/count';
+      counter.async = true;
+      counter.src = 'https://gc.zgo.at/count.js';
+      document.body.appendChild(counter);
+    }
+  </script>
 </body>
 </html>

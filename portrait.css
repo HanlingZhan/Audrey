@@ -1,0 +1,44 @@
+/* Keep the original portraits, crop and borders. All movement is rigid or uniform. */
+#hero .magnet,#hero .side-avatar{position:relative}
+#hero .magnet,#hero .side-tag{touch-action:pan-y;user-select:none;-webkit-touch-callout:none}
+#hero .magnet,#hero .magnet img{transform:none;translate:none;animation:none;transition:none}
+#hero .magnet .gaze{position:absolute;display:block;pointer-events:none}
+#hero .side-avatar{transition:transform .34s cubic-bezier(.2,.75,.25,1),opacity .28s,border-color .32s,box-shadow .32s}
+#hero .side-tag:is(:hover,.engaged,:focus-visible) .side-avatar{
+  opacity:1;transform:scale(1.045);border-color:#739aff;
+  box-shadow:0 18px 44px #0009,0 0 39px #3d6ff268
+}
+#hero .side-tag:is(.engaged,:focus-visible) .side-art{color:#EAF3FF;text-shadow:0 0 26px #3d6ff2cf}
+#hero :is(.magnet,.side-tag):focus-visible{outline:2px solid #9db8ff;outline-offset:6px;border-radius:16px}
+#hero .portrait-accent{position:absolute;line-height:1;pointer-events:none;opacity:0;color:#e0ecff;
+  font:normal clamp(16px,1.6vw,25px)/1 Georgia,serif;text-shadow:0 0 7px #84baff,0 0 18px #86a4ff}
+#hero .magnet .portrait-accent{color:#fff7ff;text-shadow:0 0 8px #ffbaff,0 0 18px #d383ff}
+#hero .side-avatar .portrait-accent.tech{color:#fff3ce;text-shadow:0 0 6px #ffb66b}
+@media(prefers-reduced-motion:no-preference){#hero .hero-keyboard-bg.live{animation:none;background-image:none;opacity:1;filter:none}}
+#hero .hero-keyboard-bg canvas{width:100%;height:100%;display:block}
+#root:has(#hero :is(.magnet,.side-tag):hover) .custom-cursor{width:23px;height:23px}
+
+@media (prefers-reduced-motion:reduce){
+ #hero :is(.magnet img,.hero-keyboard-bg,.hero-matrix,.hero-particle,.note){animation:none!important}
+ #hero :is(.side-avatar,.side-art,.magnet){transition:none}
+ #hero .side-tag:is(:hover,.engaged,:focus-visible) .side-avatar{transform:none}
+
+}
+#hero .hero-keyboard-bg:not(.live) canvas{display:none}
+@media(prefers-reduced-motion:reduce){
+ #hero .hero-keyboard-bg canvas,#hero .portrait-accent{display:none!important}
+ #hero .magnet{transform:none!important;translate:none!important}
+}
+@media(max-width:480px){
+ #hero .side-art{font-size:clamp(21px,6.6vw,30px);letter-spacing:.11em}
+ #hero .side-tag{gap:10px}
+}
+
+#hero .side-avatar .gesture,#hero .magnet .strands{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#hero .side-avatar .gesture{z-index:1}
+#hero .side-avatar .portrait-accent{z-index:2}
+#hero .magnet .strands{z-index:1}
+#hero .magnet .portrait-accent{z-index:2}
+#hero .side-tag.tech-portrait:not(:hover,:focus-visible,.engaged) .side-avatar{opacity:.78}
+@media(max-width:639px){#hero .side-tag.tech-portrait:not(:hover,:focus-visible,.engaged) .side-avatar{opacity:.91}}
+@media(prefers-reduced-motion:reduce){#hero .gesture,#hero .strands{display:none!important}}

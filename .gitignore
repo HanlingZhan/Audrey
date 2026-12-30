@@ -6,6 +6,20 @@
 !index.html
 !.gitignore
 
+# Interactive portraits, local fonts and styles
+!/gaze.js
+!/gestures.js
+!/portraits.js
+!/portrait.css
+!/tw.js
+!/kanit.woff2
+!/kanit300.woff2
+!/kanit400.woff2
+!/kanit500.woff2
+!/kanit700.woff2
+!/Kanit-OFL.txt
+!/Tailwind-LICENSE.txt
+
 # Allow the 3D avatar renders the page actually displays (root level)
 !audrey-3d-skate-scene.png
 !audrey-3d-cello-seated.png
