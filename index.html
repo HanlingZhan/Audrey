@@ -438,7 +438,7 @@
     }
 </style>
   <link rel="stylesheet" href="portrait.css">
-</head>
+<link rel="stylesheet" href="mobile.css"></head>
 <body class="font-sans text-mist">
   <div id="root">
     <div class="custom-cursor"></div>
@@ -522,7 +522,7 @@
     <!-- ABOUT -->
     <section id="about" class="relative min-h-screen px-6 sm:px-10 md:px-14 py-20 flex flex-col justify-center gap-10 sm:gap-12 md:gap-14 text-left">
       <span class="corner top-[4%] left-[4%]">🎻</span>
-      <span class="corner bottom-[8%] left-[6%]">🖌️</span>
+      
       <span class="corner top-[4%] right-[4%]">&lt;/&gt;</span>
       <span class="corner bottom-[8%] right-[6%]">🎤</span>
 
@@ -548,9 +548,9 @@
         </div>
 
         <div class="flex flex-wrap gap-2.5 mt-8 mb-6 fade">
-          <span class="tag-chip">🎓 交大cs读博ing</span>
-          <span class="tag-chip">🛠️ 天大机械硕士</span>
-          <span class="tag-chip">🌟 湖北武汉</span>
+          <span class="tag-chip" data-zh="🎓 交大cs读博ing" data-en="🎓 CS PhD student, SJTU">🎓 交大cs读博ing</span>
+          <span class="tag-chip" data-zh="🛠️ 天大机械硕士" data-en="🛠️ Mechanical Engineering MSc, TJU">🛠️ 天大机械硕士</span>
+          <span class="tag-chip" data-zh="🌟 湖北武汉" data-en="🌟 Wuhan, China">🌟 湖北武汉</span>
         </div>
 
         <p id="reveal" class="font-medium leading-relaxed max-w-2xl fade" style="font-size: clamp(1rem,2vw,1.3rem); color:#D7E2EA"
@@ -590,9 +590,9 @@
             <h3 class="research-title" data-zh="探索发现" data-en="Exploration &amp; Discovery">探索发现</h3>
             <p class="research-desc" data-zh="把研究落进能用的产品，vibecoding 一些实用小程序。" data-en="Turning research into usable products — vibe-coding handy little apps.">把研究落进能用的产品，vibecoding 一些实用小程序。</p>
             <div class="research-tags flex flex-wrap gap-3 mt-3">
+              <a href="#projects" class="research-tag" data-zh="🖥️ 灵记 · 礼物推荐 ↗" data-en="🖥️ LingJi · Gift ideas ↗">🖥️ 灵记 · 礼物推荐 ↗</a>
               <a href="#projects" class="research-tag" data-zh="🖥️ 灵职 · AI 求职助手 ↗" data-en="🖥️ LingZhi · AI Career Assistant ↗">🖥️ 灵职 · AI 求职助手 ↗</a>
-              <a href="#projects" class="research-tag" data-zh="🖥️ 灵记 · 笔记工作台 ↗" data-en="🖥️ LingJi · Workbench ↗">🖥️ 灵记 · 笔记工作台 ↗</a>
-              <a href="#projects" class="research-tag" data-zh="🖥️ WRCB · 外包管理 ↗" data-en="🖥️ WRCB · Vendor Mgmt ↗">🖥️ WRCB · 外包管理 ↗</a>
+              <a href="#projects" class="research-tag" data-zh="🖥️ WRCB · 银行科技外包 ↗" data-en="🖥️ WRCB · Bank IT outsourcing ↗">🖥️ WRCB · 银行科技外包 ↗</a>
             </div>
           </div>
         </div>
@@ -606,10 +606,10 @@
             <h3 class="research-title" data-zh="生活碎片" data-en="Life Snippets">生活碎片</h3>
             <p class="research-desc" data-zh="离开屏幕，用身体重新感受世界。" data-en="Away from the screen, I feel the world anew with my body.">离开屏幕，用身体重新感受世界。</p>
             <div class="research-tags flex flex-wrap gap-3 mt-3">
-              <span class="research-tag research-tag--static">🎻 大提琴</span>
-              <span class="research-tag research-tag--static">🏕️ 露营</span>
-              <span class="research-tag research-tag--static">🎤 唱歌</span>
-              <span class="research-tag research-tag--static">🛹 滑板</span>
+              <span class="research-tag research-tag--static" data-zh="🎻 大提琴" data-en="🎻 Cello">🎻 大提琴</span>
+              <span class="research-tag research-tag--static" data-zh="🏕️ 露营" data-en="🏕️ Camping">🏕️ 露营</span>
+              <span class="research-tag research-tag--static" data-zh="🎤 唱歌" data-en="🎤 Singing">🎤 唱歌</span>
+              <span class="research-tag research-tag--static" data-zh="🛹 滑板" data-en="🛹 Skateboarding">🛹 滑板</span>
             </div>
           </div>
         </div>
@@ -653,7 +653,7 @@
                data-zh="DimHand: A Large-Scale Benchmark for Hand Pose Estimation under Dynamic Low-Light Conditions"
                data-en="DimHand: A Large-Scale Benchmark for Hand Pose Estimation under Dynamic Low-Light Conditions">DimHand: A Large-Scale Benchmark for Hand Pose Estimation under Dynamic Low-Light Conditions</a>
             <p class="pub-authors"><strong>Hanling Zhan</strong>, Pengfei Ren<sup>‡</sup>, Haoyang Zhang<sup>‡</sup>, Xinyi Wang, Liang Xie, Erwei Yin</p>
-            <p class="pub-venue">Proceedings of the 34th ACM International Conference on Multimedia · pp. 14090–14099</p>
+            <p class="pub-venue">Proceedings of the 34th ACM International Conference on Multimedia<span class="pub-pages"> · pp. 14090–14099</span></p>
             <div class="pub-actions">
               <a href="https://dl.acm.org/doi/epdf/10.1145/3767308.3835262" target="_blank" rel="noopener">PDF ↗</a>
               <a href="https://hanlingzhan.github.io/DimHand/" target="_blank" rel="noopener">Project ↗</a>
@@ -673,7 +673,7 @@
                data-zh="MGDHand: Multi-Granularity Prior-to-Inertial Distillation Framework for Sequential 3D Hand Pose Estimation from Sparse IMUs"
                data-en="MGDHand: Multi-Granularity Prior-to-Inertial Distillation Framework for Sequential 3D Hand Pose Estimation from Sparse IMUs">MGDHand: Multi-Granularity Prior-to-Inertial Distillation Framework for Sequential 3D Hand Pose Estimation from Sparse IMUs</a>
             <p class="pub-authors">Xinyi Wang, Pengfei Ren<sup>‡</sup>, Haoyang Zhang<sup>‡</sup>, <strong>Hanling Zhan</strong>, Yingxi Li, Liang Xie, Yue Gao, Erwei Yin</p>
-            <p class="pub-venue">Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition · pp. 13996–14005</p>
+            <p class="pub-venue">Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition<span class="pub-pages"> · pp. 13996–14005</span></p>
             <div class="pub-actions">
               <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Wang_MGDHand_Multi-Granularity_Prior-to-Inertial_Distillation_Framework_for_Sequential_3D_Hand_Pose_CVPR_2026_paper.html" target="_blank" rel="noopener">PDF ↗</a>
             </div>
@@ -692,7 +692,7 @@
                data-zh="Calibration-Free Multi-view 3D Hand Pose Estimation for XR Cockpit Interactions"
                data-en="Calibration-Free Multi-view 3D Hand Pose Estimation for XR Cockpit Interactions">Calibration-Free Multi-view 3D Hand Pose Estimation for XR Cockpit Interactions</a>
             <p class="pub-authors"><strong>Hanling Zhan</strong>, Xiaolong Liu, Baojun Chen, Meng Gai, Jun Cao, Liang Xie, Haoyang Zhang<sup>‡</sup>, Erwei Yin</p>
-            <p class="pub-venue">LNCS 16428, pp. 133–150 · Springer</p>
+            <p class="pub-venue">LNCS 16428<span class="pub-pages">, pp. 133–150</span> · Springer</p>
             <div class="pub-actions">
               <a href="https://link.springer.com/content/pdf/10.1007/978-981-95-7195-6_8.pdf" target="_blank" rel="noopener">PDF ↗</a>
             </div>
@@ -716,7 +716,7 @@
           </div>
           <div class="demo-meta">
             <span class="demo-tag" data-zh="All-in-One Workbench" data-en="All-in-One Workbench">All-in-One Workbench</span>
-            <div class="demo-cap" data-zh="灵记 · 你的科研与生活中枢 | LingJi All-in-One Workbench" data-en="灵记 · 你的科研与生活中枢 | LingJi All-in-One Workbench">灵记 · 你的科研与生活中枢 | LingJi All-in-One Workbench</div>
+            <div class="demo-cap" data-zh="灵记 · 从礼物推荐到日程规划" data-en="LingJi · Gift ideas and everyday planning">灵记 · 从礼物推荐到日程规划</div>
           </div>
         </div>
         <!-- LingZhi -->
@@ -725,8 +725,8 @@
             <iframe data-src="https://player.bilibili.com/player.html?isOutside=true&amp;aid=117087250946269&amp;bvid=BV1oNgW6pEpm&amp;cid=40870808943&amp;p=1" loading="lazy" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" allow="autoplay; encrypted-media; fullscreen; picture-in-picture"></iframe>
           </div>
           <div class="demo-meta">
-            <span class="demo-tag" data-zh="AI 求职助手" data-en="AI 求职助手">AI 求职助手</span>
-            <div class="demo-cap" data-zh="灵职 · AI 求职助手｜一键解析、智能简历、模拟面试，全流程搞定" data-en="灵职 · AI 求职助手｜一键解析、智能简历、模拟面试，全流程搞定">灵职 · AI 求职助手｜一键解析、智能简历、模拟面试，全流程搞定</div>
+            <span class="demo-tag" data-zh="AI 求职助手" data-en="AI career assistant">AI 求职助手</span>
+            <div class="demo-cap" data-zh="灵职 · AI 求职助手｜一键解析、智能简历、模拟面试，全流程搞定" data-en="LingZhi · From résumé parsing to tailored applications and mock interviews">灵职 · AI 求职助手｜一键解析、智能简历、模拟面试，全流程搞定</div>
           </div>
         </div>
         <!-- DimHand -->
@@ -769,63 +769,14 @@
       <div class="proj-glow"></div>
       <p class="vc-eyebrow fade">Creations</p>
       <h2 class="vc-title-main fade" data-zh="Vibe Workshop" data-en="Vibe Workshop">Vibe Workshop</h2>
-      <p class="vc-sub fade" data-zh="深夜 vibe 编程时顺手写的代码副产品。不完美，但能用，而且总有意思。"
-         data-en="Code byproducts generated during late-night vibe coding sessions. Imperfect, functional, and always interesting.">Code byproducts generated during late-night vibe coding sessions. Imperfect, functional, and always interesting.</p>
-
-      <div class="vc-grid">
-        <!-- 01 灵记 -->
-        <div class="vc-card fade">
-          <img class="vc-thumb" loading="lazy" src="screenshots/lingji/lingji-workbench.jpg" alt="灵记 LingJi 工作台"/>
-          <div class="vc-body">
-            <span class="vc-cat" style="background:#3D6FF2">知识管理 · Knowledge</span>
-            <h3 class="vc-name">灵记 LingJi</h3>
-            <p class="vc-desc" data-zh="把网页、笔记、灵感收进一个能对话的知识库，随时问它要答案。"
-               data-en="A knowledge base that talks back — drop in pages, notes and ideas, then just ask.">把网页、笔记、灵感收进一个能对话的知识库，随时问它要答案。</p>
-            <a class="vc-link" href="https://hanlingzhan.github.io/lingji/" target="_blank" rel="noopener">Open ↗</a>
-          </div>
-        </div>
-        <!-- 02 灵职 -->
-        <div class="vc-card fade">
-          <img class="vc-thumb" loading="lazy" src="screenshots/lingzhi/lingzhi-smart-resume.png" alt="灵职 LingZhi 智能简历"/>
-          <div class="vc-body">
-            <span class="vc-cat" style="background:#2ecc71">求职 AI · Job AI</span>
-            <h3 class="vc-name">灵职 · AI 求职助手</h3>
-            <p class="vc-desc" data-zh="一键解析、智能简历、模拟面试，求职全流程搞定。"
-               data-en="One-click parse, smart resumes, mock interviews — the whole job hunt covered.">一键解析、智能简历、模拟面试，求职全流程搞定。</p>
-            <a class="vc-link" href="#contact" data-zh="欢迎咨询" data-en="Get in touch">Get in touch</a>
-          </div>
-        </div>
-        <!-- 03 WRCB -->
-        <div class="vc-card fade">
-          <img class="vc-thumb" loading="lazy" src="screenshots/wrcb/wrcb-workbench.png" alt="WRCB 企业流程工作台"/>
-          <div class="vc-body">
-            <span class="vc-cat" style="background:#9b59b6">企业流程 · Workflow</span>
-            <h3 class="vc-name">WRCB</h3>
-            <p class="vc-desc" data-zh="面向合规与流程管理场景的工作台：合同智能比对、供应商台账管理、日常办公助手，把繁琐的流程工作自动化。"
-               data-en="A workbench for compliance & workflow scenarios: smart contract diff, supplier ledger, daily office assistant.">面向合规与流程管理场景的工作台：合同智能比对、供应商台账管理、日常办公助手，把繁琐的流程工作自动化。</p>
-            <a class="vc-link" href="#contact" data-zh="欢迎咨询" data-en="Get in touch">Get in touch</a>
-          </div>
-        </div>
-        <!-- 04 Clinical Hand -->
-        <div class="vc-card fade">
-          <img class="vc-thumb" loading="lazy" src="screenshots/clinical-hand/clinical-web-report.jpg" alt="Clinical Hand 报告页"/>
-          <div class="vc-body">
-            <span class="vc-cat" style="background:#1abc9c">医疗 AI · Medical</span>
-            <h3 class="vc-name">Clinical Hand</h3>
-            <p class="vc-desc" data-zh="手部神经损伤筛查系统：用姿态估计做早筛，把研究落进真实场景。"
-               data-en="A hand nerve-injury screening system — putting pose estimation to work in the clinic.">手部神经损伤筛查系统：用姿态估计做早筛，把研究落进真实场景。</p>
-            <a class="vc-link" href="#contact" data-zh="欢迎咨询" data-en="Get in touch">Get in touch</a>
-          </div>
-        </div>
-      </div>
-
-    </section>
+      </section>
 
     <!-- CONTACT / FOOTER -->
     <footer id="contact" class="site-footer px-5 sm:px-8 md:px-10 py-16 sm:py-18 md:py-20 text-center">
       <div class="footer-glow"></div>
-      <p class="footer-praise" data-zh="只要你开始做了，<span class='hl'>就很厉害了</span>。<br>一起交流吧～"
-         data-en="The moment you start, you're already <span class='hl'>killing it</span>.<br>Let's chat ~">只要你开始做了，<span class="hl">就很厉害了</span>。<br>一起交流吧～</p>
+      <p class="footer-praise" data-zh="只要你开始做了，<span class='hl'>就很厉害了</span>。"
+         data-en="The moment you start, you're already <span class='hl'>killing it</span>.">只要你开始做了，<span class="hl">就很厉害了</span>。</p>
+      <div class="invite footer-praise"><span data-zh="一起交流吧～" data-en="Let’s chat!">一起交流吧～</span></div>
       <p class="footer-sub" data-zh="想聊聊研究、合作，或者只是交个朋友？点一下，把联系方式交给你。"
          data-en="Wanna talk research, collab, or just make a friend? Tap below and I'll hand you my contacts.">想聊聊研究、合作，或者只是交个朋友？点一下，把联系方式交给你。</p>
 
@@ -839,7 +790,7 @@
       </div>
 
       <div class="footer-base">
-        <span>© 2026 <b>涵灵 Audrey</b></span>
+        <span>© 2026 <b data-zh="涵灵 Audrey" data-en="Audrey Zhan">涵灵 Audrey</b></span>
         <span class="dot">·</span>
         <span>Made with vibes &amp; late nights</span>
       </div>
@@ -851,6 +802,8 @@
     const root = document.documentElement;
     function applyLang() {
       const zh = root.classList.contains('lang-zh');
+      root.lang=zh?'zh-CN':'en';
+      document.title=zh?'Audrey Zhan 涵灵00':'Audrey Zhan | Research & Projects';
       document.querySelectorAll('[data-zh][data-en]').forEach(el => {
         el.innerHTML = zh ? el.getAttribute('data-zh') : el.getAttribute('data-en');
       });
@@ -992,26 +945,26 @@
 
     // 作品跑马灯 — 填充图池（双行反向无缝滚动）
     const mqImgs = [
-      { src:"screenshots/lingji/lingji-workbench.jpg",           title:"灵记 · 工作台",       cat:"知识管理", color:"#7FB2FF" },
+      { src:"screenshots/lingji/demo-anniversary.jpg",   title:"灵记 · 礼物推荐",     cat:"知识管理", color:"#7FB2FF" },
       { src:"screenshots/dimhand/dimhand-teaser.png",            title:"DimHand · Dynamic Low-Light Hand Pose Benchmark",           cat:"代表研究", color:"#FF4D9E", dark:true },
-      { src:"screenshots/lingji/lingji-anniversary-gifts.jpg",   title:"灵记 · 周年礼遇",     cat:"知识管理", color:"#7FB2FF" },
+      { src:"screenshots/lingji/demo-dashboard.jpg",           title:"灵记 · 工作台",       cat:"知识管理", color:"#7FB2FF" },
       { src:"screenshots/icxr/icxr-teaser.jpg",                  title:"ICXR 2025 · Calibration-free In-Cabin Gesture Interaction", cat:"代表研究", color:"#3D6FF2", paper:true },
       { src:"screenshots/lingzhi/lingzhi-login.png",             title:"灵职 · 登录",         cat:"求职 AI",  color:"#6FE3D2" },
       { src:"screenshots/dimhand/dimhand-setup.png",             title:"DimHand · Multi-view Adjustable Illumination Capture",      cat:"代表研究", color:"#FF4D9E", dark:true },
-      { src:"screenshots/lingji/lingji-recommendations.png",     title:"灵记 · 智能推荐",     cat:"知识管理", color:"#7FB2FF" },
+      { src:"screenshots/lingji/demo-papers.png",     title:"灵记 · 论文推荐",     cat:"知识管理", color:"#7FB2FF" },
       { src:"screenshots/icxr/icxr-method.jpg",                  title:"ICXR 2025 · Guidance-Driven Fusion & Hypothesis-Driven Alignment", cat:"代表研究", color:"#3D6FF2", paper:true },
-      { src:"screenshots/wrcb/wrcb-workbench.png",               title:"WRCB · 工作台",       cat:"企业流程", color:"#C9A8FF" },
+      { src:"screenshots/wrcb/wrcb-workbench.png",               title:"WRCB · 工作台",       cat:"银行外包管理", color:"#C9A8FF" },
       { src:"screenshots/dimhand/dimhand-method.png",            title:"DimHand · Residual Enhancement & Vector Quantization",      cat:"代表研究", color:"#FF4D9E", dark:true },
-      { src:"screenshots/lingji/lingji-ai-news.jpg",             title:"灵记 · AI 资讯",      cat:"知识管理", color:"#7FB2FF" },
-      { src:"screenshots/lingzhi/lingzhi-resume-knowledge.png",  title:"灵职 · 简历知识库",   cat:"求职 AI",  color:"#6FE3D2" },
+      { src:"screenshots/lingji/demo-news.jpg",             title:"灵记 · AI 资讯",      cat:"知识管理", color:"#7FB2FF" },
+      { src:"screenshots/lingzhi/demo-library.png",  title:"灵职 · 简历知识库",   cat:"求职 AI",  color:"#6FE3D2" },
       { src:"screenshots/clinical-hand/clinical-mini-program.jpg",title:"临床手 · 小程序",    cat:"医疗 AI",  color:"#8EF0B0" },
-      { src:"screenshots/lingzhi/lingzhi-smart-resume.png",      title:"灵职 · 智能简历",     cat:"求职 AI",  color:"#6FE3D2" },
-      { src:"screenshots/wrcb/wrcb-regulatory.png",              title:"WRCB · 合规监管",     cat:"企业流程", color:"#C9A8FF" },
-      { src:"screenshots/lingzhi/lingzhi-job-match.jpg",         title:"灵职 · 职位匹配",     cat:"求职 AI",  color:"#6FE3D2" },
-      { src:"screenshots/wrcb/wrcb-contract-diff.png",           title:"WRCB · 合同比对",     cat:"企业流程", color:"#C9A8FF" },
+      { src:"screenshots/lingzhi/demo-resume.png",      title:"灵职 · 智能简历",     cat:"求职 AI",  color:"#6FE3D2" },
+      { src:"screenshots/wrcb/wrcb-regulatory.png",              title:"WRCB · 合规监管",     cat:"银行外包管理", color:"#C9A8FF" },
+      { src:"screenshots/lingzhi/demo-jobs.png",         title:"灵职 · 职位匹配",     cat:"求职 AI",  color:"#6FE3D2" },
+      { src:"screenshots/wrcb/wrcb-contract-diff.png",           title:"WRCB · 合同比对",     cat:"银行外包管理", color:"#C9A8FF" },
       { src:"screenshots/clinical-hand/clinical-web-report.jpg", title:"临床手 · 网页报告",   cat:"医疗 AI",  color:"#8EF0B0" },
-      { src:"screenshots/wrcb/wrcb-vendor-ledger.png",           title:"WRCB · 供应商台账",   cat:"企业流程", color:"#C9A8FF" },
-      { src:"screenshots/wrcb/wrcb-office-assist.png",           title:"WRCB · 办公助手",     cat:"企业流程", color:"#C9A8FF" }
+      { src:"screenshots/wrcb/vendors.png",           title:"WRCB · 外包商台账",   cat:"银行外包管理", color:"#C9A8FF" },
+      { src:"screenshots/wrcb/wrcb-office-assist.png",           title:"WRCB · 办公助手",     cat:"银行外包管理", color:"#C9A8FF" }
     ];
     (function fillMarquee(){
       const left = document.getElementById('mqLeft');
@@ -1097,15 +1050,4 @@
   <script src="gestures.js"></script>
   <script src="portraits.js"></script>
 
-  <!-- Keep visit counting on the published site only. -->
-  <script>
-    if (location.protocol === 'https:' || location.protocol === 'http:') {
-      const counter = document.createElement('script');
-      counter.dataset.goatcounter = 'https://hanling.goatcounter.com/count';
-      counter.async = true;
-      counter.src = 'https://gc.zgo.at/count.js';
-      document.body.appendChild(counter);
-    }
-  </script>
-</body>
-</html>
+<script src="mobile.js"></script><script src="layout.js"></script></body></html>

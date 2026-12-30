@@ -45,3 +45,18 @@ Xbot.glb
 pick-3d.html
 3d-viewer.html
 personal-site-plan.md
+
+# Responsive site
+!/mobile.css
+!/mobile.js
+!/layout.js
+!/sharpa.png
+# Retired images stay local
+/screenshots/lingji/lingji-ai-news.jpg
+/screenshots/lingji/lingji-anniversary-gifts.jpg
+/screenshots/lingji/lingji-recommendations.png
+/screenshots/lingji/lingji-workbench.jpg
+/screenshots/lingzhi/lingzhi-job-match.jpg
+/screenshots/lingzhi/lingzhi-resume-knowledge.png
+/screenshots/lingzhi/lingzhi-smart-resume.png
+/screenshots/wrcb/wrcb-vendor-ledger.png
