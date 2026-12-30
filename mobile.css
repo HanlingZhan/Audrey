@@ -1,7 +1,7 @@
 .mobileOnly{display:none}
 @media(max-width:767px){
 .mobileOnly{display:block}
-#siteNav{background:#0c0c0cef;backdrop-filter:blur(18px);padding:9px 5vw;display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:13px;border-bottom:1px solid #ffffff12}
+#siteNav{background:#0c0c0cef;backdrop-filter:blur(18px);padding:9px 5vw;display:grid;grid-template-columns:1fr auto auto auto;align-items:center;gap:8px;border-bottom:1px solid #ffffff12}
 #siteNav>a{font-size:17px;white-space:nowrap;letter-spacing:.035em}
 #siteNav>div{display:contents}
 #siteNav>div>a{display:none}
@@ -170,17 +170,32 @@ html.embedded.cursor-on *{cursor:auto!important}
 .screenTitle{font-size:12px;padding:8px 12px}
 }
 @media(min-width:768px){
- body>#modeSwitch{bottom:122px;right:16px;padding:10px 12px;font-size:12px;background:#10141ce8}
+ #siteNav #modeSwitch{margin-left:12px;min-height:28px;padding:4px 11px;font-size:12px;gap:6px}
+ #siteNav #modeSwitch:before{width:9px;height:14px}
 }
 #modeSwitch{cursor:pointer}
 #modeSwitch:hover{border-color:#91b6ff;color:white}
 #hero .custom-cursor{pointer-events:none}
-@media(max-width:767px){body>#modeSwitch{bottom:9px}#contact .footer-praise{line-height:1.4}}
+@media(max-width:767px){#contact .footer-praise{line-height:1.4}}
 @media(min-width:768px) and (max-width:1320px){
  #contact .footer-base{padding-right:96px}
 }
 #modeSwitch{z-index:190}
-#screenMode #modeSwitch{bottom:16px}
+#screenMode #modeSwitch{bottom:max(16px,env(safe-area-inset-bottom))}
+#siteNav #modeSwitch{position:static;box-shadow:none;background:transparent;color:#b4caff;border-color:#50628a}
+#siteNav #modeSwitch:hover{background:#98bbff18;color:white;border-color:#aec9ff}
+@media(max-width:767px){
+ #siteNav #langBtn{order:2}
+ #siteNav #menu{order:3}
+ .embedded #siteNav{grid-template-columns:1fr auto auto}
+ #siteNav #modeSwitch{font-size:0;gap:0;justify-content:center;border:0;width:36px;min-height:42px;padding:0 0 3px}
+ #siteNav #modeSwitch.toPC:before{width:17px;height:12px}
+ #contact{padding-top:32px;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+ #contact #revealContact{margin-top:20px}
+ #contact .footer-base{margin-top:26px;padding:12px 0 0}
+ #contact .footer-sub{margin-top:22px}
+ #hero>.relative.z-20{padding-bottom:62px}
+}
 #visual #shot{cursor:pointer}
 
 /* Project carousel */
@@ -266,7 +281,7 @@ html.embedded.cursor-on *{cursor:auto!important}
  #features:has(button:nth-child(9)) button{padding-inline:4px}
  #contact .invite .thanks{left:50%;top:95%;margin:0;transform:translateX(-50%);text-align:center}
  #contact .invite .thanks em{display:none}
- #contact .footer-sub{margin-top:26px}
+
  #contact .footer-base{display:flex;flex-wrap:wrap;gap:6px 14px}
 }
 @media(prefers-reduced-motion:reduce){.projectPane,#contact .thanks{transition:none!important}}

@@ -28,17 +28,23 @@ if(parent!==window&&location.search.includes('embedded')){
 const mode=document.createElement('button')
 mode.id='modeSwitch'
 const dialog=document.createElement('dialog');dialog.id='screenMode'
-document.body.append(mode,dialog)
+document.body.append(dialog)
+function dock(){
+ const nav=$('#siteNav')
+ nav.insertBefore(mode,$('#menu'))
+}
+dock()
 const mq=matchMedia('(max-width:767px)')
 function label(){
  const phone=mq.matches===dialog.open
  const en=document.documentElement.lang==='en'
  mode.textContent=en?(phone?'Mobile':'Desktop'):(phone?'手机版':'电脑版')
- mode.title=en?'Switch layout':'切换布局'
+ mode.title=en?(phone?'Switch to mobile':'Switch to desktop'):(phone?'切换到手机版':'切换到电脑版')
+ mode.ariaLabel=mode.title
  mode.className=phone?'toPhone':'toPC'
 }
 function close(){
- dialog.close();document.body.append(mode);dialog.replaceChildren();label();mode.focus({preventScroll:true})
+ dialog.close();dock();dialog.replaceChildren();label();mode.focus({preventScroll:true})
 }
 function size(){
  const f=dialog.querySelector('iframe')
