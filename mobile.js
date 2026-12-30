@@ -53,12 +53,14 @@ document.querySelectorAll('a[href="#projects"]').forEach(el=>{
 })
 const hand=make('div','visitors',$('.invite'))
 let project=0,feature=0,dispose=()=>{}
+const fastImage=file=>'screenshots/fast/'+file.split('/').pop()+'.webp'
+let syncGift=()=>{}
 function giftDemo(stage,caption,control){
  const people=[
   ['小夏|Xia','摄影 咖啡 简约|Photo Coffee Minimal','手冲咖啡礼盒|Pour-over coffee set','她喜欢咖啡，也偏爱简约的设计。白瓷滤杯配玻璃壶，刚好用来冲一杯晨间咖啡。|Xia loves coffee and clean lines. A porcelain dripper and glass carafe fit her morning ritual.'],
   ['阿森|Sen','露营 骑行 复古|Camp Cycling Retro','复古露营灯|Vintage camp lantern','他常骑车去露营，喜欢复古小物。黄铜提手方便挂在帐篷边，暖光也适合夜读。|Sen cycles to camp and likes vintage gear. The brass handle hangs by his tent for a warm reading light.']
  ]
- let person=0,results=false,timer,visible=false,auto=!reduce.matches
+ let person=0,results=false,timer,auto=!reduce.matches
  const tabs=document.createElement('span')
  tabs.className='giftSteps'
  caption.append(tabs)
@@ -73,7 +75,7 @@ function giftDemo(stage,caption,control){
    control.textContent=tr(auto?'暂停演示|Pause demo':'播放演示|Play demo')
    control.ariaLabel=control.textContent
    control.classList.toggle('paused',!auto)
-   if(auto&&visible&&!document.hidden)timer=setTimeout(()=>{results=!results;draw()},4100)
+   if(auto&&inView&&!document.hidden&&!$("#screenMode")?.open)timer=setTimeout(()=>{results=!results;draw()},4100)
  }
  function select(i,show){
    auto=false
@@ -107,10 +109,8 @@ function giftDemo(stage,caption,control){
    plan()
  }
  control.onclick=()=>{stopCycle();auto=!auto;plan()}
- const observer=new IntersectionObserver(([entry])=>{visible=entry.intersectionRatio>=.25;plan()},{threshold:[0,.25]})
- observer.observe(stage)
- document.addEventListener('visibilitychange',plan)
- dispose=()=>{clearTimeout(timer);observer.disconnect();document.removeEventListener('visibilitychange',plan)}
+ syncGift=plan
+ dispose=()=>{clearTimeout(timer);syncGift=()=>{}}
  draw()
 }
 
@@ -134,7 +134,7 @@ function cinematic(stage,[fx,fy,z],title,overviewZoom=1){
    if(!img.naturalWidth||!stage.clientWidth)return
    anim?.cancel()
    const w=stage.clientWidth,h=stage.clientHeight,ratio=img.naturalHeight/img.naturalWidth
-   const form=/demo-(sync|password)\.png$/.test(img.src)
+   const form=/demo-(sync|password)\.png\.webp$/.test(img.src)
    const base=form?Math.min(w,h/ratio):Math.max(w,h/ratio)
    img.style.width=base+'px';img.style.height=base*ratio+'px'
    const offset=(view,size,focus)=>size<=view?(view-size)/2:Math.min(0,Math.max(view-size,view/2-focus*size))
@@ -178,6 +178,7 @@ const cards=products.map((_,i)=>{
 const reduce=matchMedia('(prefers-reduced-motion: reduce)')
 let cycling=!reduce.matches,inView=false,timer,progress
 function schedule(){
+ syncGift()
  clearTimeout(timer)
  progress?.cancel()
  lab.classList.toggle('cycling',cycling)
@@ -197,10 +198,27 @@ function choose(i){
  render()
 }
 cycle.onclick=()=>{cycling=!cycling;schedule()}
-new IntersectionObserver(([entry])=>{
- inView=entry.intersectionRatio>=.25
+// Fetch near the section, but only start the two timers when it can be read.
+const warm=new IntersectionObserver(entries=>{
+ if(!entries.some(e=>e.isIntersecting))return
+ deck.style.setProperty('--gift-art',"url('screenshots/fast/gift-atlas.png.webp')")
+ warm.disconnect()
+},{rootMargin:'850px 0px'})
+warm.observe(deck)
+let freshVisit=true
+new IntersectionObserver(entries=>{
+ const entry=entries[entries.length-1]
+ const ratio=entry.intersectionRect.height/Math.min(entry.boundingClientRect.height,entry.rootBounds?.height||innerHeight)
+ if(!entry.isIntersecting)freshVisit=true
+ const active=ratio>=.6
+ if(inView===active)return
+ inView=active
+ if(inView&&freshVisit){
+   freshVisit=false
+   if(cycling){project=0;feature=0;render();return}
+ }
  schedule()
-},{threshold:[0,.25]}).observe(deck)
+},{threshold:Array.from({length:21},(_,i)=>i/20),rootMargin:'-60px 0px 0px'}).observe(deck)
 document.addEventListener('visibilitychange',schedule)
 document.addEventListener('beforetoggle',e=>{if(e.target.id==='screenMode')requestAnimationFrame(schedule)},true)
 reduce.addEventListener('change',()=>{cycling=!reduce.matches;render()})
@@ -293,13 +311,13 @@ function render(){
    screen.tabIndex=active&&!interactive?0:-1
    if(active){
      screen.id='shot'
-     if(!interactive)screen.innerHTML='<img src="screenshots/'+file+'" alt="'+tr(label)+'">'
+     if(!interactive)screen.innerHTML='<img src="'+fastImage(file)+'" alt="'+tr(label)+'">'
    }else{
      card.firstElementChild.textContent=tr(name)
      screen.ariaLabel=tr('切换到 |Show ')+tr(name)
      screen.onclick=()=>choose(i)
-     const src='screenshots/'+items[0][3]
-     if(screen.firstChild?.getAttribute('src')!==src)screen.innerHTML='<img src="'+src+'" alt="">'
+     const src=fastImage(items[0][3])
+     if(screen.firstChild?.getAttribute('src')!==src)screen.innerHTML='<img loading="lazy" decoding="async" src="'+src+'" alt="">'
    }
  })
  $('#copy').innerHTML=description(category,heading,desc)
@@ -345,7 +363,7 @@ function stars(replay=false){
    return '<i style="left:'+x/5.2+'%;top:'+y/5.2+'%;--delay:'+delay+'ms"></i>'
  }).join('')
  const label=tr(lit?'击掌成功！|High five!':'击个掌？|High five?')
- hand.innerHTML='<button id="highfive" class="'+(lit?'lit':'')+(replay?' replay':'')+'"><span class="model" aria-hidden="true"><img src="sharpa.png" alt="">'+points+'</span><span class="thanks"><strong aria-live="polite">'+label+'</strong></span></button>'
+ hand.innerHTML='<button id="highfive" class="'+(lit?'lit':'')+(replay?' replay':'')+'"><span class="model" aria-hidden="true"><img loading="lazy" src="screenshots/fast/sharpa.png.webp" alt="">'+points+'</span><span class="thanks"><strong aria-live="polite">'+label+'</strong></span></button>'
  $('#highfive').ariaLabel=tr(lit?'击掌成功，21 个关键点已点亮，再击一次|All 21 landmarks lit. High five again':'击个掌？|High five?')
  $('#highfive').onclick=()=>{lit=true;try{localStorage.setItem('audrey-sharpa','yes')}catch{}stars(true);$('#highfive').focus({preventScroll:true})}
 }

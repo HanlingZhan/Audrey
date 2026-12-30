@@ -198,7 +198,7 @@ html.embedded.cursor-on *{cursor:auto!important}
 .projectPane{grid-area:1/1;align-self:start;width:80%;margin:auto;min-width:0;border-radius:14px;box-shadow:0 18px 42px #0008,0 0 0 1px #ffffff24;transition:transform .88s cubic-bezier(.22,.73,.19,1),filter .8s,opacity .8s;transform:translate3d(0,0,-300px) scale(.65);opacity:0;pointer-events:none;backface-visibility:hidden}
 .projectPane .screen{display:block;width:100%;aspect-ratio:1.6;border-radius:0 0 13px 13px;overflow:hidden;background:#111725;position:relative}
 #deck #shot{aspect-ratio:1.6}
-#deck #shot:has(img[src$="demo-sync.png"],img[src$="demo-password.png"]){background:white}
+#deck #shot:has(img[src$="demo-sync.png.webp"],img[src$="demo-password.png.webp"]){background:white}
 .projectPane .screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
 .projectPane[data-position=front]{z-index:3;opacity:1;transform:translate3d(0,0,0);pointer-events:auto}
 .projectPane:is([data-position=prev],[data-position=next]){opacity:.78;z-index:1;filter:brightness(.62) saturate(.66);pointer-events:auto}
@@ -317,7 +317,7 @@ html.embedded.cursor-on *{cursor:auto!important}
 .recipients{grid-template-columns:repeat(2,minmax(0,1fr));gap:3cqw;padding:3.5cqw}
 .recipient{display:grid;grid-template-rows:minmax(0,1fr) auto;height:100%;gap:2.4cqw;min-width:0;border-radius:3cqw}
 .portrait{display:block;position:relative;isolation:isolate;border-radius:3cqw;overflow:hidden}
-.giftArt{display:block;background-image:url('screenshots/lingji/gift-atlas.png');background-size:201% 201%;background-position:var(--side) 0%;aspect-ratio:1}
+.giftArt{display:block;background-image:var(--gift-art);background-size:201% 201%;background-position:var(--side) 0%;aspect-ratio:1}
 .portrait .giftArt{position:absolute;top:0;left:50%;translate:-50% 0;width:auto;height:100%;min-width:100%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .portrait:after{content:'';position:absolute;inset:50% 0 0;background:linear-gradient(transparent,#1412269c)}
 .portrait b,.giftGo{position:absolute;z-index:1;bottom:2.6cqw}
